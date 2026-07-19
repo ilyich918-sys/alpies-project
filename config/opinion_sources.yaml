@@ -1,0 +1,66 @@
+opinion_sources:
+  - id: manual_macro_opinion_inbox
+    name: Manual Macro Opinion Inbox
+    source_url: ""
+    source_type: opinion_source
+    primary_status: author
+    ingestion_adapter: manual
+    reliability_tier: medium
+    opinion_role: environment_voice
+    language: ru
+    region: GLOBAL
+    domains:
+      - monetary_policy
+      - inflation
+      - markets
+    enabled: true
+
+  - id: manual_energy_adversarial_inbox
+    name: Manual Energy Adversarial Inbox
+    source_url: ""
+    source_type: opinion_source
+    primary_status: author
+    ingestion_adapter: manual
+    reliability_tier: medium
+    opinion_role: adversarial_voice
+    language: ru
+    region: GLOBAL
+    domains:
+      - energy
+      - geopolitics
+      - commodities
+    enabled: true
+
+manual_opinion_items:
+  - source_id: manual_macro_opinion_inbox
+    published_at: ""
+    title: Часть рынка считает, что ФРС слишком затянула со снижением ставки
+    summary: Среда спорит, является ли пауза ФРС осторожностью или ошибкой.
+    opinion_claims:
+      - ФРС держит ставку слишком долго
+      - рынок труда уже слабее, чем выглядит
+    related_topics:
+      - fomc
+      - fed
+      - rates
+      - inflation
+      - labor_market
+    novelty: new_turn
+    evidence_density: low
+    links: []
+
+  - source_id: manual_energy_adversarial_inbox
+    published_at: ""
+    title: В среде снова спорят, что нефтяной риск переоценен
+    summary: Часть комментаторов считает, что геополитическая премия в нефти быстро сдуется.
+    opinion_claims:
+      - рынок переоценивает нефтяной риск
+      - конфликт не даст устойчивой премии в цене
+    related_topics:
+      - oil
+      - brent
+      - geopolitical_risk
+      - commodities
+    novelty: continuation
+    evidence_density: low
+    links: []

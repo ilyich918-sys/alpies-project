@@ -1,0 +1,384 @@
+signals:
+  - title: Federal Reserve issues FOMC statement
+    signal_type: official
+    content_type: event
+    source:
+      source_id: federal_reserve
+      source_name: Federal Reserve / FOMC
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: en
+      region: US
+    summary: ФРС сохранила ставку и оставила рынку сигнал, что дальнейшая траектория зависит от инфляции, рынка труда и финансовых условий.
+    key_facts:
+      - FOMC maintained the target range for the federal funds rate.
+      - The statement emphasized inflation, labor market and risks to the outlook.
+    numeric_facts:
+      - target range unchanged
+      - inflation remains above 2%
+    related_topics: [fed, fomc, rates, inflation, labor_market]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: Minutes of the Federal Open Market Committee, March 17-18, 2026
+    signal_type: official
+    content_type: event
+    source:
+      source_id: federal_reserve
+      source_name: Federal Reserve / FOMC
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: en
+      region: US
+    summary: Протоколы ФРС показывают спор внутри комитета о траектории ставки, инфляции и рисках охлаждения рынка труда.
+    key_facts:
+      - Several participants discussed risks around inflation and labor market cooling.
+      - The minutes describe policy uncertainty and financial conditions.
+    related_topics: [fed, fomc, minutes, rates, inflation, labor_market]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: EIA releases Short-Term Energy Outlook amid Middle East conflict
+    signal_type: official
+    content_type: event
+    source:
+      source_id: eia
+      source_name: U.S. Energy Information Administration
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: en
+      region: US
+    summary: EIA обновляет прогноз по нефти и газу на фоне конфликта на Ближнем Востоке, скачка Brent и риска перебоев поставок.
+    key_facts:
+      - EIA released a new Short-Term Energy Outlook.
+      - The forecast discusses Brent, production, supply risk and Middle East conflict.
+    numeric_facts:
+      - Brent price shock
+      - oil production forecast updated
+    related_topics: [eia, oil, brent, energy, geopolitical_risk, inflation]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: EIA releases the Annual Energy Outlook 2026
+    signal_type: official
+    content_type: event
+    source:
+      source_id: eia
+      source_name: U.S. Energy Information Administration
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: en
+      region: US
+    summary: Annual Energy Outlook описывает долгосрочные сценарии спроса, добычи, топлива, электроэнергии и энергетического баланса.
+    key_facts:
+      - EIA published a long-horizon annual outlook.
+      - The report describes baseline energy scenarios and forecasts.
+    related_topics: [eia, annual_outlook, energy, forecast, oil, gas, long_horizon]
+    novelty: continuation
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: Банк России сохранил ключевую ставку и ужесточил сигнал по инфляции
+    signal_type: official
+    content_type: event
+    source:
+      source_id: cbr
+      source_name: Банк России
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: ru
+      region: RU
+    summary: ЦБ сохранил ставку, но в коммуникации усилил акцент на инфляционных ожиданиях, кредите и жесткости денежно-кредитных условий.
+    related_topics: [cbr, rates, inflation, credit, monetary_policy]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: Минфин увеличил объем размещения ОФЗ на фоне бюджетного дефицита
+    signal_type: official
+    content_type: event
+    source:
+      source_id: minfin_ru
+      source_name: Минфин России
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: ru
+      region: RU
+    summary: Минфин наращивает заимствования через ОФЗ, рынок смотрит на доходности, ликвидность и стоимость долга для бюджета.
+    related_topics: [minfin, budget, ofz, bonds, yields, liquidity]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: ОПЕК предупреждает о риске дефицита нефти из-за перебоев поставок
+    signal_type: official
+    content_type: event
+    source:
+      source_id: opec
+      source_name: OPEC
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: en
+      region: GLOBAL
+    summary: ОПЕК указывает на риск дефицита предложения нефти, если перебои поставок и геополитическое напряжение сохранятся.
+    related_topics: [opec, oil, supply, geopolitical_risk, brent, energy]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: Росстат сообщил об ускорении недельной инфляции
+    signal_type: official
+    content_type: event
+    source:
+      source_id: rosstat
+      source_name: Росстат
+      source_type: official
+      primary_status: official
+      reliability_tier: high
+      language: ru
+      region: RU
+    summary: Недельная инфляция ускорилась, в фокусе продукты, топливо, услуги и дальнейшая реакция Банка России.
+    related_topics: [inflation, rosstat, fuel, rates, cbr]
+    evidence_density: medium
+    has_primary_source: true
+
+  - title: Рубль ослаб на фоне ожиданий по ставке, нефти и бюджетным операциям
+    signal_type: news
+    content_type: weak_event
+    source:
+      source_id: rbc
+      source_name: РБК
+      source_type: media
+      primary_status: media
+      reliability_tier: medium
+      language: ru
+      region: RU
+    summary: Деловые медиа связывают движение рубля с ожиданиями по ставке, ценой нефти, бюджетными платежами и спросом на валюту.
+    related_topics: [ruble, fx, rates, oil, budget, liquidity]
+    evidence_density: low
+
+  - title: Доходности ОФЗ выросли после жесткого комментария ЦБ
+    signal_type: news
+    content_type: weak_event
+    source:
+      source_id: interfax
+      source_name: Интерфакс
+      source_type: media
+      primary_status: newswire
+      reliability_tier: high
+      language: ru
+      region: RU
+    summary: Рынок госдолга отреагировал ростом доходностей на более жесткую риторику ЦБ по инфляции и кредиту.
+    related_topics: [ofz, yields, cbr, rates, inflation, bonds]
+    evidence_density: low
+
+  - title: Brent подскочила после сообщений о перебоях поставок в Красном море
+    signal_type: news
+    content_type: event
+    source:
+      source_id: reuters_like
+      source_name: Market Newswire
+      source_type: media
+      primary_status: newswire
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Цена Brent выросла после сообщений о логистических сбоях и новых рисках для поставок нефти через ключевые маршруты.
+    related_topics: [brent, oil, supply_disruption, geopolitical_risk, shipping]
+    evidence_density: low
+
+  - title: Акции банков снизились после сигналов о росте просрочки по кредитам
+    signal_type: news
+    content_type: weak_event
+    source:
+      source_id: business_media
+      source_name: Business Media
+      source_type: media
+      primary_status: media
+      reliability_tier: medium
+      language: ru
+      region: RU
+    summary: Банковский сектор просел на фоне обсуждения качества кредитного портфеля, резервов и рисков для прибыли.
+    related_topics: [banks, credit, loans, equities, risk, capital]
+    evidence_density: low
+
+  - title: Золото обновило максимум на фоне спроса на защитные активы
+    signal_type: news
+    content_type: weak_event
+    source:
+      source_id: market_media
+      source_name: Market Media
+      source_type: media
+      primary_status: media
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Инвесторы покупают золото на фоне геополитики, слабого доллара и ожиданий по ставкам ФРС.
+    related_topics: [gold, dollar, fed, rates, geopolitical_risk, safe_haven]
+    evidence_density: low
+
+  - title: Часть рынка считает, что ФРС слишком затянула со снижением ставки
+    signal_type: opinion
+    content_type: commentary
+    opinion_role: environment_voice
+    source:
+      source_id: manual_macro_opinion_inbox
+      source_name: Manual Macro Opinion Inbox
+      source_type: opinion_source
+      primary_status: author
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Среда спорит, является ли пауза ФРС осторожностью или ошибкой.
+    opinion_claims:
+      - ФРС держит ставку слишком долго
+      - рынок труда уже слабее, чем выглядит
+    related_topics: [fomc, fed, rates, inflation, labor_market]
+    evidence_density: low
+
+  - title: В среде снова спорят, что нефтяной риск переоценен
+    signal_type: opinion
+    content_type: commentary
+    opinion_role: adversarial_voice
+    source:
+      source_id: manual_energy_adversarial_inbox
+      source_name: Manual Energy Adversarial Inbox
+      source_type: opinion_source
+      primary_status: author
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Часть комментаторов считает, что геополитическая премия в нефти быстро сдуется.
+    opinion_claims:
+      - рынок переоценивает нефтяной риск
+      - конфликт не даст устойчивой премии в цене
+    related_topics: [oil, brent, geopolitical_risk, commodities]
+    novelty: continuation
+    evidence_density: low
+
+  - title: Экономист утверждает, что высокая ставка уже ломает кредитный цикл
+    signal_type: opinion
+    content_type: commentary
+    opinion_role: high_trust_expert
+    source:
+      source_id: monetary_expert_voice
+      source_name: Monetary Expert Voice
+      source_type: opinion_source
+      primary_status: analyst
+      reliability_tier: high
+      language: ru
+      region: RU
+    summary: Эксперт связывает охлаждение кредита, ипотеку и банковскую маржу с длительной жесткостью денежно-кредитной политики.
+    opinion_claims:
+      - высокая ставка уже давит на кредитный цикл
+      - банки начинают чувствовать ухудшение качества заемщиков
+    related_topics: [rates, credit, banks, mortgage, cbr, monetary_policy]
+    evidence_density: low
+
+  - title: Популярный канал пишет, что ЦБ просто душит экономику без причины
+    signal_type: opinion
+    content_type: commentary
+    opinion_role: adversarial_voice
+    source:
+      source_id: populist_macro_voice
+      source_name: Populist Macro Voice
+      source_type: opinion_source
+      primary_status: author
+      reliability_tier: low
+      language: ru
+      region: RU
+    summary: Авторская среда критикует ЦБ в упрощенной форме, не разбирая инфляцию, ожидания, кредит и трансмиссию ставки.
+    opinion_claims:
+      - ЦБ душит экономику без причины
+      - высокая ставка является чистой ошибкой регулятора
+    related_topics: [cbr, rates, inflation, credit]
+    evidence_density: thin
+
+  - title: Аналитик считает, что зеленая энергетика быстрее вытеснит нефть из спроса
+    signal_type: opinion
+    content_type: commentary
+    opinion_role: adversarial_voice
+    source:
+      source_id: energy_transition_voice
+      source_name: Energy Transition Voice
+      source_type: opinion_source
+      primary_status: analyst
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Тезис среды — нефть быстрее теряет роль в энергетическом балансе, а рынок недооценивает скорость энергоперехода.
+    opinion_claims:
+      - зеленая энергетика быстрее вытеснит нефть
+      - нефтяная премия спроса структурно переоценена
+    related_topics: [oil, energy_transition, green_energy, demand, commodities]
+    evidence_density: low
+
+  - title: Как кривая доходности передает сигнал денежно-кредитной политики в рынок
+    signal_type: context
+    content_type: background
+    context_subtype: background_context
+    source:
+      source_id: context_background
+      source_name: Context Background Library
+      source_type: internal
+      primary_status: internal
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Справочный фон о том, как ставка, ожидания и доходности облигаций проходят в стоимость денег, кредиты, банки и решения инвесторов.
+    related_topics: [yield_curve, rates, monetary_policy, bonds, liquidity]
+    evidence_density: medium
+
+  - title: Нефть, топливо и инфляция снова сходятся в одну линию давления
+    signal_type: context
+    content_type: background
+    context_subtype: active_continuity_context
+    source:
+      source_id: context_continuity
+      source_name: Active Continuity Lines
+      source_type: internal
+      primary_status: internal
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Активная линия о том, как рост нефти и топлива проходит в инфляцию, ожидания, ставки и политическое давление на центробанки.
+    related_topics: [oil, brent, fuel, inflation, rates, central_banks]
+    novelty: continuation
+    evidence_density: medium
+
+  - title: Современные деньги и банковская ликвидность как не черный ящик
+    signal_type: context
+    content_type: background
+    context_subtype: background_context
+    source:
+      source_id: context_background
+      source_name: Context Background Library
+      source_type: internal
+      primary_status: internal
+      reliability_tier: medium
+      language: ru
+      region: RU
+    summary: Справочный материал о том, как резервы, межбанк, репо и ликвидность банковской системы связаны с ценой денег.
+    related_topics: [money_market, interbank, liquidity, repo, banks, rates]
+    evidence_density: medium
+
+  - title: Борьба за энергоресурсы как источник инфляции и политического давления
+    signal_type: context
+    content_type: background
+    context_subtype: active_continuity_context
+    source:
+      source_id: context_continuity
+      source_name: Active Continuity Lines
+      source_type: internal
+      primary_status: internal
+      reliability_tier: medium
+      language: ru
+      region: GLOBAL
+    summary: Активная линия о том, как контроль над энергоресурсами влияет на мировые конфликты, инфляцию и рыночные сдвиги.
+    related_topics: [energy, oil, geopolitics, resource_control, inflation, markets]
+    novelty: continuation
+    evidence_density: medium

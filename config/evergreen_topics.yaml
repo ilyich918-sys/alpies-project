@@ -1,0 +1,170 @@
+topics:
+  - id: "how_key_rate_works"
+    title: "Как ставка ЦБ проходит в кредиты, облигации, рубль и кошелек"
+    category: "macro_basics"
+    format_hint: "educational_post"
+    reader_value: "Помогает связать решение ЦБ с повседневной жизнью и активами."
+    evergreen_priority: 9
+    good_for_low_news_day: true
+    tags:
+      - "ставка"
+      - "цб"
+      - "денежно-кредитная политика"
+      - "облигации"
+      - "рубль"
+      - "кредиты"
+
+  - id: "inflation_for_real_people"
+    title: "Что инфляция делает с зарплатой, вкладами, облигациями и привычками семьи"
+    category: "macro_basics"
+    format_hint: "educational_post"
+    reader_value: "Сближает макроэкономику с жизнью семьи и решений о деньгах."
+    evergreen_priority: 9
+    good_for_low_news_day: true
+    tags:
+      - "инфляция"
+      - "цены"
+      - "вклады"
+      - "облигации"
+      - "реальные доходы"
+
+  - id: "ofz_explainer"
+    title: "Что такое ОФЗ и почему рынок так внимательно смотрит на их доходности"
+    category: "market_mechanics"
+    format_hint: "explain_note"
+    reader_value: "Дает базу для понимания рублевого долга и сигнала ставок."
+    evergreen_priority: 8
+    good_for_low_news_day: true
+    tags:
+      - "офз"
+      - "доходность"
+      - "облигации"
+      - "кривая"
+      - "минфин"
+
+  - id: "ruble_mechanics"
+    title: "Почему рубль двигается не только из-за нефти"
+    category: "market_mechanics"
+    format_hint: "educational_post"
+    reader_value: "Помогает читателю выйти за пределы примитивного объяснения курса."
+    evergreen_priority: 8
+    good_for_low_news_day: true
+    tags:
+      - "рубль"
+      - "доллар"
+      - "курс"
+      - "нефть"
+      - "экспорт"
+      - "импорт"
+
+  - id: "budget_and_oil"
+    title: "Как нефть проходит в бюджет, рубль и рынок ОФЗ"
+    category: "political_economy"
+    format_hint: "framework_post"
+    reader_value: "Показывает связь сырья, бюджета и рублевых активов."
+    evergreen_priority: 8
+    good_for_low_news_day: true
+    tags:
+      - "бюджет"
+      - "нефть"
+      - "минфин"
+      - "офз"
+      - "нефтегазовые доходы"
+      - "фнб"
+
+  - id: "fnb_explainer"
+    title: "Что такое ФНБ и почему рынок вообще следит за его размером"
+    category: "political_economy"
+    format_hint: "explain_note"
+    reader_value: "Объясняет, почему ФНБ важен для бюджетной устойчивости и долга."
+    evergreen_priority: 7
+    good_for_low_news_day: true
+    tags:
+      - "фнб"
+      - "бюджет"
+      - "дефицит"
+      - "заимствования"
+      - "минфин"
+
+  - id: "gold_vs_oil"
+    title: "Золото и нефть: почему рынок читает их по-разному"
+    category: "cross_market"
+    format_hint: "educational_post"
+    reader_value: "Помогает понять логику защитных и сырьевых активов."
+    evergreen_priority: 7
+    good_for_low_news_day: true
+    tags:
+      - "золото"
+      - "нефть"
+      - "сырье"
+      - "инфляция"
+      - "геополитика"
+
+  - id: "how_to_read_pmi"
+    title: "Как читать PMI и почему рынок смотрит на индекс 50 как на нерв системы экономики"
+    category: "macro_basics"
+    format_hint: "explain_note"
+    reader_value: "Дает инструмент для чтения деловой активности без лишней магии."
+    evergreen_priority: 7
+    good_for_low_news_day: true
+    tags:
+      - "pmi"
+      - "деловая активность"
+      - "промышленность"
+      - "ввп"
+
+  - id: "central_bank_language"
+    title: "Как читать заявления центробанков и не путать риторику с реальным сигналом"
+    category: "media_literacy"
+    format_hint: "educational_post"
+    reader_value: "Учит отделять официальную форму от реального экономического содержания."
+    evergreen_priority: 8
+    good_for_low_news_day: true
+    tags:
+      - "цб"
+      - "фрс"
+      - "ецб"
+      - "риторика"
+      - "ставка"
+      - "сигнал"
+
+  - id: "market_reaction_framework"
+    title: "Как отличать шум от настоящего рыночного триггера"
+    category: "framework"
+    format_hint: "framework_post"
+    reader_value: "Дает читателю и каналу общий фильтр качества событий."
+    evergreen_priority: 8
+    good_for_low_news_day: true
+    tags:
+      - "триггер"
+      - "реакция рынка"
+      - "волатильность"
+      - "ликвидность"
+      - "сигнал"
+
+  - id: "family_budget_rates"
+    title: "Почему решения по ставке в итоге доходят до семейного бюджета"
+    category: "public_economics"
+    format_hint: "educational_post"
+    reader_value: "Делает макроэкономику ближе и практичнее для широкой аудитории."
+    evergreen_priority: 9
+    good_for_low_news_day: true
+    tags:
+      - "ставка"
+      - "семейный бюджет"
+      - "ипотека"
+      - "кредиты"
+      - "вклады"
+
+  - id: "trader_vs_investor"
+    title: "Когда мыслить как инвестор, а когда как трейдер"
+    category: "audience_education"
+    format_hint: "framework_post"
+    reader_value: "Помогает аудитории понять собственный стиль работы с рынком."
+    evergreen_priority: 6
+    good_for_low_news_day: true
+    tags:
+      - "трейдинг"
+      - "инвестиции"
+      - "стиль"
+      - "риск"

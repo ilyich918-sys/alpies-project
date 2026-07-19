@@ -1,0 +1,1298 @@
+ru_primary_sources:
+  - id: "cbr"
+    name: "Банк России"
+    base_url: "https://cbr.ru"
+    rss_url: "https://cbr.ru/rss/RssNews"
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "rosstat"
+    name: "Росстат"
+    base_url: "https://rosstat.gov.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "minfin_ru"
+    name: "Минфин России"
+    base_url: "https://minfin.gov.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "moex"
+    name: "Московская биржа"
+    base_url: "https://www.moex.com"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "minec"
+    name: "Минэкономразвития России"
+    base_url: "https://economy.gov.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_secondary_sources:
+  - id: "government_ru"
+    name: "Правительство России"
+    base_url: "https://government.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_auxiliary_sources:
+  - id: "fns_ru"
+    name: "ФНС России"
+    base_url: "https://www.nalog.gov.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "federal_treasury"
+    name: "Казначейство России"
+    base_url: "https://roskazna.gov.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "emiss"
+    name: "ЕМИСС"
+    base_url: "https://rosstat.gov.ru/emiss"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_corporate_primary_sources:
+  - id: "company_disclosures_ru"
+    name: "Центр раскрытия корпоративной информации"
+    base_url: "https://www.e-disclosure.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "company_release"
+    primary_status: "press_release"
+    reliability_tier: "high"
+    use_for:
+      - "official_disclosures"
+      - "ifrs_rsbu_reporting"
+      - "corporate_releases"
+      - "bond_coupons"
+      - "bond_offers"
+      - "bond_defaults"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_corporate_rating_sources:
+  - id: "acra"
+    name: "АКРА"
+    base_url: "https://www.acra-ratings.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "rating_agency"
+    primary_status: "media"
+    reliability_tier: "high"
+    use_for:
+      - "credit_rating_actions"
+      - "bond_risk_signals"
+      - "issuer_credit_profile"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "expert_ra"
+    name: "Эксперт РА"
+    base_url: "https://raexpert.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "rating_agency"
+    primary_status: "media"
+    reliability_tier: "high"
+    use_for:
+      - "credit_rating_actions"
+      - "bond_risk_signals"
+      - "issuer_credit_profile"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "nkr"
+    name: "НКР"
+    base_url: "https://ratings.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "rating_agency"
+    primary_status: "media"
+    reliability_tier: "high"
+    use_for:
+      - "credit_rating_actions"
+      - "bond_risk_signals"
+      - "issuer_credit_profile"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "nra"
+    name: "НРА"
+    base_url: "https://www.ra-national.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "rating_agency"
+    primary_status: "media"
+    reliability_tier: "high"
+    use_for:
+      - "credit_rating_actions"
+      - "bond_risk_signals"
+      - "issuer_credit_profile"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_media_sources_core:
+  - id: "rbc"
+    name: "РБК"
+    base_url: "https://www.rbc.ru"
+    rss_url: "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "interfax"
+    name: "Интерфакс"
+    base_url: "https://www.interfax.ru"
+    rss_url: "https://www.interfax.ru/rss"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "newswire"
+    reliability_tier: "high"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "kommersant"
+    name: "Коммерсант"
+    base_url: "https://www.kommersant.ru"
+    rss_url: "https://www.kommersant.ru/RSS/news.xml"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "vedomosti"
+    name: "Ведомости"
+    base_url: "https://www.vedomosti.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_media_sources_extended:
+  - id: "frank_media"
+    name: "Frank Media"
+    base_url: "https://frankmedia.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "bcs_express"
+    name: "БКС Экспресс"
+    base_url: "https://bcs-express.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "finam_conews"
+    name: "Финам Новости компаний"
+    base_url: "https://www.finam.ru"
+    rss_url: "https://www.finam.ru/analysis/conews/rsspoint/"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+ru_media_sources_auxiliary:
+  - id: "tass_economics"
+    name: "ТАСС Экономика"
+    base_url: "https://tass.ru/ekonomika"
+    rss_url: "https://tass.ru/rss/v2.xml"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "investing_ru"
+    name: "Investing.com Russia"
+    base_url: "https://ru.investing.com"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "aggregator"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "investing_market_overview"
+    name: "Investing.com Обзор рынка"
+    base_url: "https://ru.investing.com"
+    rss_url: "https://ru.investing.com/rss/market_overview.rss"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "aggregator"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "investing_fx"
+    name: "Investing.com Новости валютного рынка"
+    base_url: "https://ru.investing.com"
+    rss_url: "https://ru.investing.com/rss/news_1.rss"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "aggregator"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "investing_economy"
+    name: "Investing.com Новости экономики"
+    base_url: "https://ru.investing.com"
+    rss_url: "https://ru.investing.com/rss/news_14.rss"
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "aggregator"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "prime"
+    name: "Прайм"
+    base_url: "https://1prime.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+ru_media_sources_non_core:
+  - id: "forbes_russia"
+    name: "Forbes Russia"
+    base_url: "https://www.forbes.ru"
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "media"
+    primary_status: "media"
+    reliability_tier: "medium"
+    has_ru_version: true
+    ingestion_method: "site"
+    enabled: true
+
+global_primary_sources_core:
+  - id: "federal_reserve"
+    name: "Federal Reserve / FOMC"
+    base_url: "https://www.federalreserve.gov"
+    rss_url: "https://www.federalreserve.gov/feeds/press_all.xml"
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "us_bls"
+    name: "U.S. Bureau of Labor Statistics"
+    base_url: "https://www.bls.gov"
+    rss_url: "https://www.bls.gov/feed/bls_latest.rss"
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "ecb"
+    name: "European Central Bank"
+    base_url: "https://www.ecb.europa.eu"
+    rss_url: "https://www.ecb.europa.eu/rss/press.html"
+    language: "en"
+    region: "EU"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "boe"
+    name: "Bank of England"
+    base_url: "https://www.bankofengland.co.uk"
+    rss_url: null
+    language: "en"
+    region: "UK"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "us_treasury"
+    name: "U.S. Department of the Treasury"
+    base_url: "https://home.treasury.gov"
+    rss_url: null
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "eia"
+    name: "U.S. Energy Information Administration"
+    base_url: "https://www.eia.gov"
+    rss_url: "https://www.eia.gov/rss/press_rss.xml"
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "rss_or_site"
+    enabled: true
+
+  - id: "opec"
+    name: "OPEC"
+    base_url: "https://www.opec.org"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+global_primary_sources_extended:
+  - id: "bea"
+    name: "U.S. Bureau of Economic Analysis"
+    base_url: "https://www.bea.gov"
+    rss_url: null
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "ny_fed"
+    name: "Federal Reserve Bank of New York"
+    base_url: "https://www.newyorkfed.org"
+    rss_url: null
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "bis"
+    name: "Bank for International Settlements"
+    base_url: "https://www.bis.org"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+global_context_sources:
+  - id: "imf"
+    name: "International Monetary Fund"
+    base_url: "https://www.imf.org"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "world_bank"
+    name: "World Bank"
+    base_url: "https://www.worldbank.org"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "official"
+    primary_status: "official"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+global_corporate_primary_sources:
+  - id: "sec"
+    name: "U.S. Securities and Exchange Commission"
+    base_url: "https://www.sec.gov"
+    rss_url: null
+    language: "en"
+    region: "US"
+    source_type: "official"
+    primary_status: "filing"
+    reliability_tier: "high"
+    use_for:
+      - "filings"
+      - "issuer_disclosures"
+      - "debt_and_equity_issues"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "earnings_releases_global"
+    name: "Global Earnings Releases"
+    base_url: "https://www.businesswire.com"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "company_release"
+    primary_status: "press_release"
+    reliability_tier: "medium"
+    use_for:
+      - "earnings_releases"
+      - "ifrs_usgaap_reporting"
+      - "management_presentations"
+      - "management_comments"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+global_media_sources:
+  - id: "reuters"
+    name: "Reuters"
+    base_url: "https://www.reuters.com"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "media"
+    primary_status: "newswire"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+global_market_radar_sources:
+  - id: "cme_commodities"
+    name: "CME Group Commodities"
+    base_url: "https://www.cmegroup.com/markets/commodities.html"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "market_infrastructure"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for:
+      - "commodities_market_radar"
+      - "energy_metals_agriculture_context"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "ice_energy"
+    name: "ICE Energy"
+    base_url: "https://www.ice.com/energy"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "market_infrastructure"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for:
+      - "energy_market_radar"
+      - "oil_gas_products_context"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "world_gold_council"
+    name: "World Gold Council"
+    base_url: "https://www.gold.org"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "industry_body"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for:
+      - "gold_market_context"
+      - "precious_metals_flows"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+  - id: "lbma"
+    name: "LBMA"
+    base_url: "https://www.lbma.org.uk"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "industry_body"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for:
+      - "gold_silver_market_structure"
+      - "precious_metals_reference_context"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+ru_issuer_watchlist_tier1:
+  - id: "sber"
+    name: "Сбербанк"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for:
+      - "equity"
+      - "dividends"
+      - "reporting"
+      - "debt"
+      - "ratings"
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "vtb"
+    name: "ВТБ"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "gazprom"
+    name: "Газпром"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "lukoil"
+    name: "Лукойл"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rosneft"
+    name: "Роснефть"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "novatek"
+    name: "НОВАТЭК"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "nornickel"
+    name: "Норникель"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "polyus"
+    name: "Полюс"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "severstal"
+    name: "Северсталь"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "nlmk"
+    name: "НЛМК"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "mmk"
+    name: "ММК"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "surgutneftegas"
+    name: "Сургутнефтегаз"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "tatneft"
+    name: "Татнефть"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "mts"
+    name: "МТС"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "yandex"
+    name: "Яндекс"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "x5_group"
+    name: "X5 Group"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "magnit"
+    name: "Магнит"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "inter_rao"
+    name: "Интер РАО"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "moex_issuer"
+    name: "Московская биржа"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "afk_sistema"
+    name: "АФК Система"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "gazprom_neft"
+    name: "Газпром нефть"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "transneft"
+    name: "Транснефть"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rosseti"
+    name: "Россети"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rushydro"
+    name: "РусГидро"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "phosagro"
+    name: "ФосАгро"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+ru_issuer_watchlist_tier2:
+  - id: "eurochem"
+    name: "ЕвроХим"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["debt", "ratings", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "sibur"
+    name: "СИБУР"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["debt", "ratings", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rostelecom"
+    name: "Ростелеком"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "alrosa"
+    name: "АЛРОСА"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "vk"
+    name: "VK"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "sovcombank"
+    name: "Совкомбанк"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "dividends", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "t_technologies"
+    name: "Т-Технологии"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "spb_exchange"
+    name: "СПБ Биржа"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "market_structure"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "pik"
+    name: "ПИК"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "samolet"
+    name: "Самолет"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "lsr"
+    name: "ЛСР"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "etalon"
+    name: "Эталон"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "segezha"
+    name: "Сегежа Групп"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "mechel"
+    name: "Мечел"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rusal"
+    name: "Русал"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "tmk"
+    name: "ТМК"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["equity", "reporting", "debt", "ratings"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "rzd"
+    name: "РЖД"
+    base_url: null
+    rss_url: null
+    language: "ru"
+    region: "RU"
+    source_type: "issuer_watch"
+    primary_status: "official"
+    reliability_tier: "high"
+    use_for: ["debt", "ratings", "reporting"]
+    has_ru_version: true
+    ingestion_method: "manual_or_site"
+    enabled: true
+
+  - id: "bloomberg"
+    name: "Bloomberg"
+    base_url: "https://www.bloomberg.com"
+    rss_url: null
+    language: "en"
+    region: "GLOBAL"
+    source_type: "media"
+    primary_status: "newswire"
+    reliability_tier: "high"
+    has_ru_version: false
+    ingestion_method: "site"
+    enabled: true
+
+runtime_source_sets:
+  core_daily:
+    - "cbr"
+    - "finam_conews"
+    - "federal_reserve"
+    - "ecb"
+    - "eia"
+
+  reserve_news_context:
+    - "rbc"
+    - "interfax"
+    - "kommersant"
+
+  idea_radar_light:
+    - "investing_market_overview"
+    - "investing_fx"
+    - "investing_economy"
+
+  future_idea_radar:
+    - "bcs_express"

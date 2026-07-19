@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env*.example
+.codex/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+data/
+tools/node-*/

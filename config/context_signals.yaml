@@ -1,0 +1,35 @@
+context_signals:
+  - id: yield_curve_transmission_background
+    enabled: true
+    source_id: context_background
+    source_name: Context Background Library
+    context_subtype: background_context
+    title: Как кривая доходности передает сигнал денежно-кредитной политики в рынок
+    summary: Справочный фон о том, как ставка, ожидания и доходности облигаций проходят в стоимость денег, кредиты, банки и решения инвесторов.
+    related_topics:
+      - yield_curve
+      - rates
+      - monetary_policy
+      - bonds
+      - liquidity
+    content_type: background
+    novelty: unknown
+    evidence_density: medium
+
+  - id: oil_fuel_inflation_active_line
+    enabled: true
+    source_id: context_continuity
+    source_name: Active Continuity Lines
+    context_subtype: active_continuity_context
+    title: Нефть, топливо и инфляция снова сходятся в одну линию давления
+    summary: Активная авторская линия о том, как рост нефти и топлива проходит в инфляцию, ожидания, ставки и политическое давление на центробанки.
+    related_topics:
+      - oil
+      - brent
+      - fuel
+      - inflation
+      - rates
+      - central_banks
+    content_type: background
+    novelty: continuation
+    evidence_density: medium
