@@ -1,0 +1,16 @@
+{% if e.active %}
+{# Идёт фоновая дочитка — показываем прогресс и сами перезапрашиваем через 1.5с #}
+<div class="enrich-bar" hx-get="/enrich-status" hx-trigger="load delay:1.5s"
+     hx-target="#enrich-status" hx-swap="innerHTML">
+  <div class="enrich-label">⏳ Собираю материалы со всех источников — {{ e.done }} из ~{{ e.total }} статей готово ({{ e.pct }}%)</div>
+  <progress class="enrich-progress" max="{{ e.total }}" value="{{ e.done }}"></progress>
+  <div class="enrich-hint">Идёт сбор в фоне — кнопки работают как обычно. Нажми «Пересчитать»,
+    чтобы подтянуть уже готовые материалы; по завершении результаты обновятся сами.</div>
+</div>
+{% elif e.total and e.done %}
+{# Готово — разово подтягиваем дочитанное в результаты и останавливаем poll #}
+<div class="enrich-bar done" hx-post="/run" hx-include="#crit-form"
+     hx-target="#results" hx-swap="innerHTML" hx-trigger="load">
+  ✅ Дочитка завершена — {{ e.done }}/{{ e.total }}{% if e.failed %}, не удалось получить тело: {{ e.failed }}{% endif %}.
+</div>
+{% endif %}

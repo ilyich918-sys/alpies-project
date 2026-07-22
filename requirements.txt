@@ -1,0 +1,43 @@
+# Runtime deps for the skeleton. Trim what your project doesn't use; pin on CI.
+
+# Core
+loguru
+pydantic>=2
+PyYAML
+certifi                        # CA bundle for RSS fetch (infrastructure/fetch/rss.py)
+trafilatura                    # article-text extraction (shared/content_extractor)
+playwright                     # optional JS-render fetcher (needs: playwright install chromium)
+
+# Web (FastAPI scaffolding)
+fastapi
+uvicorn[standard]
+jinja2                         # server-rendered configurator (app/web/alpies)
+python-multipart               # form parsing for HTMX POST /run
+python-jose[cryptography]      # JWT (auth/jwt.py)
+dependency-injector            # DI container + web wiring
+
+# Database
+sqlalchemy[asyncio]>=2
+asyncpg
+psycopg2-binary                # sync ops in apply_migrations / test TRUNCATE
+alembic
+
+# Redis / queue / workers
+redis
+rq
+rq-scheduler                   # register_cron_jobs.py
+
+# Object storage
+boto3
+
+# Monitoring
+prometheus-client
+
+# LLM providers (only if you keep src/providers/llm)
+anthropic
+openai
+langfuse
+httpx
+
+# File conversion (web/utils/excel_to_pdf.py — also needs LibreOffice installed)
+# openpyxl

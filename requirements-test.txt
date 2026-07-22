@@ -1,0 +1,39 @@
+# ==================================================
+# TEST DEPENDENCIES
+# ==================================================
+
+# --- Core Testing Framework ---
+pytest==8.3.4
+pytest-cov==6.0.0
+pytest-asyncio==0.25.2
+pytest-mock==3.14.0
+pytest-xdist==3.6.1  # Parallel test execution
+pytest-testmon==2.1.3  # Selective test runs based on coverage (.testmondata cache)
+
+# --- FastAPI Testing ---
+httpx==0.28.1  # Already in requirements.txt, needed for TestClient
+fastapi==0.118.3  # Already in requirements.txt
+
+# --- Database Testing ---
+pytest-postgresql==6.1.1  # PostgreSQL fixtures
+faker==40.1.0  # Generate test data (latest available)
+factory-boy==3.3.1  # Test fixtures factory
+
+# --- Mocking & Fixtures ---
+responses==0.25.3  # Mock HTTP requests
+freezegun==1.5.1  # Mock datetime
+pytest-env==1.1.5  # Environment variables for tests
+
+# --- Coverage & Reports ---
+coverage[toml]==7.6.10
+pytest-html==4.1.1  # HTML reports
+
+# --- Async Testing ---
+aioresponses==0.7.7  # Mock aiohttp requests
+asynctest==0.13.0  # Async testing utilities (if needed)
+
+# --- Code Quality (optional, but recommended) ---
+pytest-flake8==1.2.2
+pytest-mypy==0.10.3
+black==24.10.0
+isort==5.13.2

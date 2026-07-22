@@ -1,0 +1,120 @@
+{# --- карточка кандидата (макрос, чтобы не дублировать в «показать ещё») --- #}
+{% macro cand_card(c, step, items_by_id) %}
+{% set tr = c.traces.get(step.name) %}
+{# все оригиналы результата: сам материал + поглощённые дедупом дубли #}
+{% set arts = [c.item] %}
+{% for mid in c.merged_ids %}{% if items_by_id.get(mid) %}{% set _ = arts.append(items_by_id[mid]) %}{% endif %}{% endfor %}
+<div class="cand {{ 'skip' if c.decision == 'skip' else '' }}">
+  <div class="cand-head">
+    {% if step.name == 'score' %}<span class="score">{{ c.score }}</span>{% endif %}
+    <span class="cand-title">
+      {{ c.clean_title or c.item.title }}
+      <div class="cand-src">{{ c.item.source_name }} · {{ c.item.content_type }} · {{ c.item.lang }}</div>
+    </span>
+    {# правое поле, зависит от шага #}
+    {% if step.name == 'ingest' %}<span class="tag">{{ c.item.id }}</span>
+    {% elif step.name == 'normalize' %}<span class="tag">{{ c.numeric_signals | join(', ') or '—' }}</span>
+    {% elif step.name == 'dedup' %}<span class="tag">{{ ('+' ~ (c.merged_ids | length)) if c.merged_ids else 'uniq' }}</span>
+    {% elif step.name == 'signal' %}<span class="tag">{{ c.signal_type }} · {{ c.novelty }}</span>
+    {% elif step.name == 'score' %}<span class="badge {{ 'pass' if c.passed else 'fail' }}">{{ 'passed' if c.passed else 'below' }}</span>
+    {% elif step.name == 'decide' %}<span class="badge dec-{{ c.decision }}">{{ c.decision }}</span>
+    {% elif step.name == 'format' %}<span class="tag">{{ c.fmt }}</span>
+    {% endif %}
+  </div>
+
+  {# оригинал(ы) статьи с заголовком — на каждом шаге; если склеены дубли, показываем все #}
+  <details class="orig">
+    <summary>📄 {% if arts | length > 1 %}Оригиналы · {{ arts | length }} статьи (склеены){% else %}Оригинал статьи{% endif %}</summary>
+    {% for a in arts %}
+    <div class="orig-art">
+      <div class="orig-title">{{ a.title }}
+        <span class="orig-src">{{ a.source_name }}{% if a.url %} · <a href="{{ a.url }}" target="_blank" rel="noopener">открыть ↗</a>{% endif %}</span>
+      </div>
+      {% if a.text %}<div class="orig-body">{{ a.text[:6000] }}{% if a.text | length > 6000 %} … <span class="muted">[всего {{ a.text | length }} симв.]</span>{% endif %}</div>
+      {% else %}<div class="orig-empty muted">тело не дочитано</div>{% endif %}
+    </div>
+    {% endfor %}
+  </details>
+
+  {% if tr %}
+  <details>
+    <summary>{{ tr.summary }}{% if tr.entries %} · {{ tr.entries | length }} правил{% endif %}</summary>
+    <ul class="trace">
+      {% for e in tr.entries %}
+      <li>
+        <span>{{ e.rule }} · <em>{{ e.detail }}</em></span>
+        {% if e.contribution %}<span class="contrib {{ 'pos' if e.contribution >= 0 else 'neg' }}">{{ '+' if e.contribution >= 0 else '' }}{{ e.contribution }}</span>{% endif %}
+      </li>
+      {% endfor %}
+      {% if not tr.entries %}<li><span>—</span></li>{% endif %}
+    </ul>
+  </details>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% set VISIBLE = 30 %}
+
+{# «Не дочитано»: материалы без тела — в конвейер не идут, показываем отдельно #}
+{% if result.dropped %}
+<details class="dropped-block">
+  <summary class="dropped-head">
+    ⚠ Не дочитано — {{ result.dropped | length }} материалов (тело не забралось → в конвейер не идут)
+  </summary>
+  <p class="step-desc">Тело статьи не удалось получить (антибот, подписка, только JS-виджет).
+    Оценивать нечего — по заголовку не судим. Ниже — что упустили, с ссылками на источник.</p>
+  {% for it in result.dropped %}
+  <div class="cand skip">
+    <div class="cand-head">
+      <span class="cand-title">
+        {{ it.title }}
+        <div class="cand-src">{{ it.source_name }} · {{ it.lang }}{% if it.url %} · <a href="{{ it.url }}" target="_blank" rel="noopener">открыть ↗</a>{% endif %}</div>
+      </span>
+      <span class="tag">нет тела</span>
+    </div>
+  </div>
+  {% endfor %}
+</details>
+{% endif %}
+
+{% for step in result.steps %}
+{# диагностические шаги свёрнуты по умолчанию — не главные, чтобы не раздувать #}
+{% set diag = step.name in ['normalize', 'signal'] %}
+<details class="step-block" {{ '' if diag else 'open' }}>
+  <summary class="step-head">
+    <h3>{{ step.title }}</h3>
+    <span class="count">{{ step.count }}</span>
+    {% if diag %}<span class="fold-hint">диагностика · развернуть</span>{% endif %}
+  </summary>
+
+  {% if step.description %}<p class="step-desc">{{ step.description }}</p>{% endif %}
+  {% if step.notes %}<p class="notes">итог: {{ step.notes | join(' · ') }}</p>{% endif %}
+
+  {% if step.name == 'ingest' and step.sources %}
+  <details class="src-fold">
+    <summary>Источники — {{ step.sources | length }} лент/сайтов (развернуть таблицу)</summary>
+    <table class="sources">
+      <thead><tr><th>Источник</th><th>Лента</th><th>Материалов</th></tr></thead>
+      <tbody>
+        {% for s in step.sources %}
+        <tr class="{{ 'src-err' if s.error else '' }}">
+          <td>{{ s.name }}</td>
+          <td class="src-url">{% if s.rss_url %}<a href="{{ s.rss_url }}" target="_blank" rel="noopener">{{ s.rss_url }}</a>{% else %}—{% endif %}</td>
+          <td class="src-count">{% if s.error %}<span title="{{ s.error }}">ошибка ⚠</span>{% else %}{{ s.count }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+
+  {% for c in step.candidates[:VISIBLE] %}{{ cand_card(c, step, result.items_by_id) }}{% endfor %}
+
+  {% if step.candidates | length > VISIBLE %}
+  <details class="more-cands">
+    <summary>показать ещё {{ step.candidates | length - VISIBLE }} материалов</summary>
+    {% for c in step.candidates[VISIBLE:] %}{{ cand_card(c, step, result.items_by_id) }}{% endfor %}
+  </details>
+  {% endif %}
+</details>
+{% endfor %}

@@ -1,0 +1,27 @@
+{% if briefs.status == 'no_key' %}
+<p class="field-help">🔌 LLM не подключён: {{ briefs.note }}.
+  Задай <code>OPENAI_API_KEY</code> в окружении и перезапусти сервер.</p>
+{% elif briefs.status == 'empty' %}
+<p class="field-help">{{ briefs.note }} — сначала добейся, чтобы были publish-кандидаты
+  (опусти порог Decide → publish).</p>
+{% else %}
+<p class="notes">🧠 {{ briefs.note }} · модель <b>{{ briefs.config.model }}</b> · temp {{ briefs.config.temperature }} · max_tokens {{ briefs.config.max_tokens }}</p>
+{% for it in briefs['items'] %}
+<div class="cand">
+  <div class="cand-title">{{ it.cand.clean_title or it.cand.item.title }}
+    <div class="cand-src">{{ it.cand.item.source_name }} · score {{ it.cand.score }} · {{ it.cand.item.lang }}</div>
+  </div>
+  {% if it.brief %}
+  <div class="brief">
+    <div><b>Событие:</b> {{ it.brief.event }}{% if it.brief.date %} <span class="muted">· {{ it.brief.date }}</span>{% endif %}</div>
+    {% if it.brief.summary %}<div><b>Факты:</b> {{ it.brief.summary }}</div>{% endif %}
+    {% if it.brief.numbers %}<div><b>Цифры:</b> {{ it.brief.numbers | join(', ') }}</div>{% endif %}
+    {% if it.brief.participants %}<div><b>Участники:</b> {{ it.brief.participants | join(', ') }}</div>{% endif %}
+    {% if it.brief.assets %}<div><b>Активы:</b> {{ it.brief.assets | join(', ') }}</div>{% endif %}
+  </div>
+  {% else %}
+  <div class="field-help">бриф не собрался (ошибка LLM)</div>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}

@@ -1,0 +1,28 @@
+{% if an.status == 'no_key' %}
+<p class="field-help">🔌 LLM не подключён: {{ an.note }}.
+  Задай <code>OPENAI_API_KEY</code> и перезапусти сервер.</p>
+{% elif an.status == 'no_facts' %}
+<p class="field-help">{{ an.note }}.</p>
+{% elif an.status == 'empty' %}
+<p class="field-help">{{ an.note }} — опусти порог Decide → publish.</p>
+{% else %}
+<p class="notes">📊 {{ an.note }} · модель <b>{{ an.config.model }}</b> · temp {{ an.config.temperature }} · max_tokens {{ an.config.max_tokens }}</p>
+{% for it in an['items'] %}
+<div class="cand">
+  <div class="cand-title">{{ it.cand.clean_title or it.cand.item.title }}
+    <div class="cand-src">{{ it.cand.item.source_name }} · score {{ it.cand.score }} · {{ it.cand.item.lang }}</div>
+  </div>
+  {% if it.brief %}
+  <div class="brief">
+    <div><b>Тезис:</b> {{ it.brief.thesis }}</div>
+    <div><b>Контекст:</b> {{ it.brief.context }}</div>
+    <div><b>Механика:</b> {{ it.brief.mechanics }}</div>
+    {% if it.brief.scenarios %}<div><b>Сценарии:</b> {{ it.brief.scenarios | join('; ') }}</div>{% endif %}
+    {% if it.brief.affected_assets %}<div><b>Активы:</b> {{ it.brief.affected_assets | join(', ') }}</div>{% endif %}
+  </div>
+  {% else %}
+  <div class="field-help">аналитика не собралась (ошибка LLM)</div>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}

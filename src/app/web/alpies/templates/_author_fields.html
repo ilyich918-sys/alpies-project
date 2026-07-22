@@ -1,0 +1,27 @@
+      <label for="author_name">Имя канала</label>
+      <input type="text" id="author_name" name="author_name" value="{{ author_profile.name }}">
+      <label for="author_mission">Миссия</label>
+      <textarea id="author_mission" name="author_mission" style="min-height:60px;">{{ author_profile.mission }}</textarea>
+      <div class="row">
+        <div><label for="author_tone">тон</label>
+          <input type="text" id="author_tone" name="author_tone" value="{{ author_profile.tone }}"></div>
+        <div><label for="author_register">регистр</label>
+          <input type="text" id="author_register" name="author_register" value="{{ author_profile.voice_register }}"></div>
+      </div>
+      <p class="field-help" style="margin-top:8px;"><b>Оси мировоззрения</b> (0–10): чем ближе к
+        правому полюсу — тем сильнее выражена соответствующая черта.</p>
+      {% for name in axis_order %}
+      {% set ax = author_profile.axes[name] %}
+      <div class="axis">
+        <div class="axis-name">{{ name }}</div>
+        <div class="axis-row">
+          <span class="axis-lo">{{ ax.low_label }}</span>
+          <input type="number" min="0" max="10" name="axis_{{ name }}" value="{{ ax.value }}">
+          <span class="axis-hi">{{ ax.high_label }}</span>
+        </div>
+      </div>
+      {% endfor %}
+      <label for="author_prefers">Предпочитает (по строке)</label>
+      <textarea id="author_prefers" name="author_prefers">{{ author_profile.prefers | join('\n') }}</textarea>
+      <label for="author_avoids">Избегает (по строке)</label>
+      <textarea id="author_avoids" name="author_avoids">{{ author_profile.avoids | join('\n') }}</textarea>

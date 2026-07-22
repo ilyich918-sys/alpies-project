@@ -1,0 +1,18 @@
+<div class="history-head">
+  <b>История прогонов</b>
+  <span class="muted">— снимок входа + критериев; клик загружает и пересчитывает на замороженных данных</span>
+</div>
+{% if not runs %}
+<p class="field-help">Пока пусто. Нажми «Сохранить прогон» слева, чтобы зафиксировать текущий прогон.</p>
+{% else %}
+<div class="runs">
+  {% for r in runs %}
+  {% set d = r.summary.get('decisions', {}) %}
+  <a class="run {{ 'active' if loaded_run == r.id else '' }}" href="/runs/{{ r.id }}">
+    <span class="run-id">#{{ r.id }}</span>
+    <span class="run-meta">{{ r.created_at.strftime('%d.%m %H:%M') }} · {{ r.item_count }} мат.</span>
+    <span class="run-dec">pub {{ d.get('publish', 0) }} · wl {{ d.get('watchlist', 0) }} · dg {{ d.get('digest', 0) }} · sk {{ d.get('skip', 0) }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}

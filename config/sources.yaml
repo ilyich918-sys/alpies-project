@@ -1,0 +1,341 @@
+# Источники для живого фетча (Ingest). Полный набор рабочих RSS-лент из alpies-project.
+# id       — стабильный идентификатор источника
+# name     — отображаемое имя
+# rss_url  — адрес RSS-ленты
+# reliability_tier — надёжность источника (high | medium | low), как в alpies;
+#                    в скоринг пока не входит (нет сигнального движка)
+# language — язык ленты (ru | en); проставляется в материалы (SourceItem.lang)
+# enabled  — участвует ли в фетче
+#
+# ПРИМЕЧАНИЕ: в оригинале alpies ~90 источников, но рабочий RSS есть только у этих 13.
+# Остальные (Росстат, Минфин, Мосбиржа, эмитенты и т.д.) там тянулись парсингом
+# HTML-страниц (ingestion_method: site) — наш фетчер пока умеет только RSS.
+
+sources:
+  # --- RU: официальные / деловые СМИ ---
+  - id: cbr
+    name: "Банк России"
+    rss_url: "https://cbr.ru/rss/RssNews"
+    reliability_tier: high
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: rbc
+    name: "РБК"
+    rss_url: "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: interfax
+    name: "Интерфакс"
+    rss_url: "https://www.interfax.ru/rss"
+    reliability_tier: high
+    source_type: media
+    primary_status: newswire
+    enabled: true
+
+  - id: kommersant
+    name: "Коммерсант"
+    rss_url: "https://www.kommersant.ru/RSS/news.xml"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: tass_economics
+    name: "ТАСС Экономика"
+    rss_url: "https://tass.ru/rss/v2.xml"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: finam_conews
+    name: "Финам Новости компаний"
+    rss_url: "https://www.finam.ru/analysis/conews/rsspoint/"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  # --- RU: рыночные ленты Investing.com ---
+  - id: investing_market_overview
+    name: "Investing.com Обзор рынка"
+    rss_url: "https://ru.investing.com/rss/market_overview.rss"
+    reliability_tier: medium
+    source_type: media
+    primary_status: aggregator
+    enabled: true
+
+  - id: investing_fx
+    name: "Investing.com Валютный рынок"
+    rss_url: "https://ru.investing.com/rss/news_1.rss"
+    reliability_tier: medium
+    source_type: media
+    primary_status: aggregator
+    enabled: true
+
+  - id: investing_economy
+    name: "Investing.com Экономика"
+    rss_url: "https://ru.investing.com/rss/news_14.rss"
+    reliability_tier: medium
+    source_type: media
+    primary_status: aggregator
+    enabled: true
+
+  # --- Зарубежные: центробанки и статведомства ---
+  - id: federal_reserve
+    name: "Federal Reserve / FOMC"
+    rss_url: "https://www.federalreserve.gov/feeds/press_all.xml"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: ecb
+    name: "European Central Bank"
+    rss_url: "https://www.ecb.europa.eu/rss/press.html"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: us_bls
+    name: "U.S. Bureau of Labor Statistics"
+    rss_url: "https://www.bls.gov/feed/bls_latest.rss"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: eia
+    name: "U.S. Energy Information Administration"
+    rss_url: "https://www.eia.gov/rss/press_rss.xml"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  # --- SITE-источники (не-RSS): сбор через content_extractor ---
+  # listing_url — страница-лента; discover находит статьи, extract дочитывает текст.
+  # ENABLED — верифицированы масштабным прогоном (реальная статья извлеклась).
+  - id: minfin_site
+    name: "Минфин России"
+    method: site
+    listing_url: "https://minfin.gov.ru"
+    reliability_tier: high
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: minec_site
+    name: "Минэкономразвития России"
+    method: site
+    listing_url: "https://economy.gov.ru"
+    reliability_tier: high
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: fns_site
+    name: "ФНС России"
+    method: site
+    listing_url: "https://www.nalog.gov.ru"
+    reliability_tier: high
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: nkr_site
+    name: "НКР"
+    method: site
+    listing_url: "https://ratings.ru"
+    reliability_tier: medium
+    source_type: rating_agency
+    primary_status: media
+    enabled: true
+
+  - id: vedomosti_site
+    name: "Ведомости"
+    method: site
+    listing_url: "https://www.vedomosti.ru"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: prime_site
+    name: "Прайм"
+    method: site
+    listing_url: "https://1prime.ru"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: moex_site
+    name: "Московская биржа"
+    method: site
+    listing_url: "https://www.moex.com/ru/news/"
+    reliability_tier: high
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: frank_media_site
+    name: "Frank Media"
+    method: site
+    listing_url: "https://frankmedia.ru/news"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: bcs_express_site
+    name: "БКС Экспресс"
+    method: site
+    listing_url: "https://bcs-express.ru/category"
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: world_bank_site
+    name: "World Bank"
+    method: site
+    listing_url: "https://www.worldbank.org"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: sec_site
+    name: "U.S. SEC"
+    method: site
+    listing_url: "https://www.sec.gov"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: businesswire_site
+    name: "BusinessWire"
+    method: site
+    listing_url: "https://www.businesswire.com"
+    reliability_tier: medium
+    language: en
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: wgc_site
+    name: "World Gold Council"
+    method: site
+    listing_url: "https://www.gold.org"
+    reliability_tier: high
+    language: en
+    source_type: industry_body
+    primary_status: media
+    enabled: true
+
+  - id: lbma_site
+    name: "LBMA"
+    method: site
+    listing_url: "https://www.lbma.org.uk"
+    reliability_tier: high
+    language: en
+    source_type: industry_body
+    primary_status: media
+    enabled: true
+
+  - id: imf_site
+    name: "International Monetary Fund"
+    method: site
+    listing_url: "https://www.imf.org/en/News/Articles"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  - id: bis_site
+    name: "Bank for International Settlements"
+    method: site
+    listing_url: "https://www.bis.org/press/index.htm"
+    reliability_tier: high
+    language: en
+    source_type: official
+    primary_status: official
+    enabled: true
+
+  # article_pattern задан из примера статьи → discovery без LLM (Reuters: дата в конце URL)
+  - id: reuters_site
+    name: "Reuters"
+    method: site
+    listing_url: "https://www.reuters.com/markets/"
+    article_pattern: '-\d{4}-\d{2}-\d{2}/?$'
+    reliability_tier: high
+    language: en
+    source_type: media
+    primary_status: newswire
+    enabled: true
+
+  - id: raexpert_site
+    name: "Эксперт РА"
+    method: site
+    listing_url: "https://raexpert.ru/researches/"
+    article_pattern: '/researches/[^/]+/[^/]+/?$'
+    reliability_tier: high
+    source_type: rating_agency
+    primary_status: media
+    enabled: true
+
+  - id: nra_site
+    name: "НРА"
+    method: site
+    listing_url: "https://www.ra-national.ru/novosti-nra"
+    article_pattern: '/novosti-nra/[^/]+/?$'
+    reliability_tier: medium
+    source_type: rating_agency
+    primary_status: media
+    enabled: true
+
+  - id: forbes_site
+    name: "Forbes"
+    method: site
+    listing_url: "https://www.forbes.ru/svoi-biznes"
+    article_pattern: '/\d{5,}-[a-z0-9-]+$'
+    reliability_tier: medium
+    source_type: media
+    primary_status: media
+    enabled: true
+
+  - id: acra_site
+    name: "АКРА"
+    method: site
+    listing_url: "https://www.acra-ratings.ru/press-releases/"
+    article_pattern: '/press-releases/\d+/?$'
+    reliability_tier: high
+    source_type: rating_agency
+    primary_status: media
+    enabled: true
+
+  # --- DISABLED: достижимы, но нужен ТОЧНЫЙ listing-url (не base_url) ---
+  # Проверено масштабным прогоном + ручной доводкой.
+  #   Bank of England, NY Fed, OPEC (отдаёт имя сайта), Росстат, ICE, U.S. Treasury, BEA, CME
+  #
+  # --- HARD: discover находит статьи, но тело не извлекается ---
+  #   Казначейство (roskazna.gov.ru/press/\d+) — SPA, тело статьи не в DOM
+  #     (тонкие пресс-заметки: заголовок + вложение). Нужен LLM-fallback или CSS-селектор.
+  #
+  # --- BLOCKED: антибот / хаб — своими силами не берётся (тир-3 unblocker) ---
+  #   government.ru (TLS/гео), ЕМИСС (хаб), e-disclosure (ServicePipe), Bloomberg

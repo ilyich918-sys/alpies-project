@@ -1,0 +1,25 @@
+# Отдельный Postgres для Alpies (изолирован от банковского statements-local-db).
+# Поднять:   docker compose -f build/docker-compose.alpies.yml up -d
+# Погасить:  docker compose -f build/docker-compose.alpies.yml down
+# Хост-порт 5435 → контейнерный 5432.
+
+services:
+  alpies-db:
+    image: postgres:17-alpine
+    container_name: alpies-db
+    environment:
+      POSTGRES_DB: alpies
+      POSTGRES_USER: alpies
+      POSTGRES_PASSWORD: alpies
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - alpies-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alpies -d alpies"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  alpies-pgdata:

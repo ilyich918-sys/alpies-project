@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpies — Конструктор пайплайна</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    :root {
+      --bg: #0f1115; --panel: #171a21; --border: #262b36; --text: #e6e9ef;
+      --muted: #9aa4b2; --accent: #6ea8fe; --pass: #3fb950; --fail: #6b7280;
+      --pos: #3fb950; --neg: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    header { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    header h1 { margin: 0 0 4px; font-size: 18px; }
+    header p { margin: 0; color: var(--muted); font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 460px 1fr; gap: 0; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .h2-sub { color: var(--muted); font-weight: 400; font-size: 11px; letter-spacing: 0; text-transform: none; }
+    .ph-list { margin: 4px 0 0; padding-left: 0; list-style: none; }
+    .ph-list li { color: var(--muted); font-size: 11px; padding: 1px 0; }
+    .ph-list code { margin-right: 4px; }
+    .axis { margin: 8px 0; }
+    .axis-name { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .axis-row { display: flex; align-items: center; gap: 8px; }
+    .axis-row input { width: 64px; text-align: center; }
+    .axis-lo, .axis-hi { font-size: 11px; color: var(--muted); flex: 1; }
+    .axis-hi { text-align: right; }
+    .panel { padding: 20px 24px; }
+    .criteria { border-right: 1px solid var(--border); min-height: calc(100vh - 70px);
+      position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
+      /* большой нижний отступ: в Chrome низ липкого столбца уходит под шапку/за экран,
+         без него последняя кнопка попадает в «слепую зону» и до неё не долистать */
+      padding-bottom: 140px; overscroll-behavior: contain; }
+    .criteria h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+      color: var(--accent); margin: 18px 0 8px; }
+    .criteria h2:first-of-type { margin-top: 0; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input[type="number"], input[type="text"], textarea, select {
+      width: 100%; background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font: inherit; }
+    textarea { min-height: 60px; resize: vertical; font-size: 12px; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .group { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; }
+    .group-head strong { font-size: 13px; }
+    .group-head input[type="number"] { width: 64px; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 6px; }
+    button { margin-top: 16px; background: var(--accent); color: #0b1220; border: 0;
+      border-radius: 6px; padding: 9px 14px; font-weight: 600; cursor: pointer; width: 100%; }
+    button.secondary { margin-top: 8px; background: transparent; color: var(--accent);
+      border: 1px solid var(--border); }
+    /* сворачиваемые карточки-этапы левой колонки */
+    details.stage { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+      background: #12151c; overflow: hidden; }
+    details.stage[open] { background: transparent; }
+    summary.stage-head { display: flex; align-items: center; gap: 8px; cursor: pointer;
+      list-style: none; padding: 13px 14px; font-size: 14px; font-weight: 700; color: var(--text);
+      user-select: none; }
+    summary.stage-head::-webkit-details-marker { display: none; }
+    summary.stage-head::before { content: '▸'; color: var(--muted); font-size: 12px; }
+    details.stage[open] > summary.stage-head::before { content: '▾'; color: var(--accent); }
+    details.stage[open] > summary.stage-head { border-bottom: 1px solid var(--border); }
+    summary.stage-head .stage-sub { color: var(--muted); font-weight: 400; font-size: 11px;
+      margin-left: auto; text-align: right; }
+    .stage-body { padding: 4px 14px 14px; }
+    .stage-body > h2:first-of-type { margin-top: 12px; }
+    .stage-actions { display: flex; flex-direction: column; gap: 0; margin-top: 16px;
+      padding-top: 12px; border-top: 1px dashed var(--border); }
+    .stage-actions .primary-note { color: var(--muted); font-size: 11px; margin: 8px 0 0; }
+    /* results */
+    .step-block { margin-bottom: 26px; }
+    summary.step-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border);
+      padding-bottom: 6px; margin-bottom: 10px; cursor: pointer; list-style: none; }
+    summary.step-head::-webkit-details-marker { display: none; }
+    summary.step-head::before { content: '▾'; color: var(--muted); font-size: 11px; align-self: center; }
+    details.step-block:not([open]) > summary.step-head::before { content: '▸'; }
+    details.step-block:not([open]) > summary.step-head { margin-bottom: 0; }
+    .step-head h3 { margin: 0; font-size: 15px; display: inline; }
+    .step-head .count { color: var(--accent); font-weight: 700; }
+    .fold-hint { color: var(--muted); font-size: 11px; margin-left: auto; font-weight: 400; }
+    /* сворачиваемая таблица источников (34 ленты/сайта) */
+    details.src-fold > summary { cursor: pointer; color: var(--accent); font-size: 12px; margin: 2px 0 8px; }
+    /* прогресс-бар дочитки тел (фоновая) */
+    .enrich-bar { border: 1px solid var(--accent); background: #10203a; border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 16px; }
+    .enrich-bar.done { border-color: var(--pass); background: #0f2418; color: var(--pass); font-size: 13px; }
+    .enrich-label { color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .enrich-progress { width: 100%; height: 10px; appearance: none; -webkit-appearance: none;
+      border: 0; border-radius: 999px; overflow: hidden; background: #1b2333; }
+    .enrich-progress::-webkit-progress-bar { background: #1b2333; border-radius: 999px; }
+    .enrich-progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; transition: width .3s; }
+    .enrich-progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+    .enrich-hint { color: var(--muted); font-size: 11px; margin-top: 6px; }
+    /* плашка расходов LLM */
+    details.usage-panel { border: 1px solid var(--border); border-left: 3px solid #3fb950;
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; background: #0f1a12; }
+    summary.usage-head { cursor: pointer; color: var(--pass); font-size: 13px; font-weight: 600; }
+    summary.usage-head .usage-sub { color: var(--muted); font-weight: 400; font-size: 11px; margin-left: 6px; }
+    table.usage-table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 12px; }
+    table.usage-table th { text-align: left; color: var(--muted); font-weight: 600;
+      border-bottom: 1px solid var(--border); padding: 4px 8px; }
+    table.usage-table td { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+    table.usage-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.usage-table tr.usage-total td { font-weight: 700; color: var(--text); border-top: 1px solid var(--border); }
+    .usage-note { color: var(--muted); font-size: 11px; margin: 6px 0 0; line-height: 1.4; }
+    /* блок «не дочитано» (кастраты — без тела, мимо конвейера) */
+    details.dropped-block { border: 1px solid var(--border); border-left: 3px solid #e3b341;
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 22px; background: #1c1a12; }
+    summary.dropped-head { cursor: pointer; color: #e3b341; font-size: 13px; font-weight: 600; }
+    /* «показать ещё N материалов» — хвост длинного списка кандидатов */
+    details.more-cands > summary { cursor: pointer; color: var(--accent); font-size: 12.5px;
+      padding: 8px 12px; border: 1px dashed var(--border); border-radius: 8px; margin: 2px 0 8px; text-align: center; }
+    details.more-cands[open] > summary { margin-bottom: 8px; }
+    /* тело дочитанной статьи (site-источники) */
+    details.art-text { margin-top: 6px; }
+    details.art-text > summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+    details.art-text > summary a { color: var(--accent); text-decoration: none; }
+    .art-body { margin-top: 6px; padding: 10px 12px; background: var(--panel); border-radius: 6px;
+      border-left: 3px solid var(--border); white-space: pre-wrap; font-size: 12.5px; line-height: 1.5;
+      max-height: 340px; overflow-y: auto; color: var(--muted); }
+    /* оригинал(ы) статьи под результатом */
+    details.orig { margin-top: 6px; }
+    details.orig > summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+    .orig-art { margin-top: 6px; padding: 8px 10px 10px; background: var(--panel); border-radius: 6px;
+      border-left: 3px solid var(--accent); }
+    .orig-art + .orig-art { margin-top: 8px; }
+    .orig-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .orig-src { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .orig-src a { color: var(--accent); text-decoration: none; }
+    .orig-body { margin-top: 6px; white-space: pre-wrap; font-size: 12.5px; line-height: 1.5;
+      color: var(--muted); max-height: 320px; overflow-y: auto; }
+    .orig-empty { font-size: 12px; margin-top: 4px; }
+    .cand { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .cand.skip { opacity: .5; }
+    .cand-head { display: flex; align-items: baseline; gap: 12px; }
+    .score { font-size: 18px; font-weight: 700; min-width: 34px; }
+    .cand-title { flex: 1; }
+    .cand-src { color: var(--muted); font-size: 12px; }
+    .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge.pass { background: #123021; color: var(--pass); }
+    .badge.fail { background: #23262e; color: var(--muted); }
+    .badge.dec-publish { background: #123021; color: var(--pass); }
+    .badge.dec-watchlist { background: #2b2410; color: #e3b341; }
+    .badge.dec-digest { background: #10222b; color: #6cb6ff; }
+    .badge.dec-skip { background: #23262e; color: var(--muted); }
+    details { margin-top: 6px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+    .trace { margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; }
+    .trace li { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+    .trace .contrib.pos { color: var(--pos); }
+    .trace .contrib.neg { color: var(--neg); }
+    .notes { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+    /* sources table */
+    table.sources { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 12px; }
+    table.sources th { text-align: left; color: var(--muted); font-weight: 600;
+      border-bottom: 1px solid var(--border); padding: 4px 8px; }
+    table.sources td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
+    table.sources .src-url { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    table.sources .src-url a { color: var(--accent); text-decoration: none; }
+    table.sources .src-count { text-align: right; font-variant-numeric: tabular-nums; }
+    table.sources tr.src-err .src-count { color: var(--neg); }
+    .step-desc { color: var(--muted); font-size: 12px; margin: 0 0 8px; line-height: 1.45; }
+    /* briefs (LLM) */
+    .briefs-panel { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 22px; }
+    .brief { margin-top: 6px; padding: 8px 10px; background: var(--panel); border-radius: 6px; font-size: 12.5px; }
+    .draft-text { margin-top: 6px; padding: 12px 14px; background: var(--panel); border-radius: 6px;
+      border-left: 3px solid var(--accent); white-space: pre-wrap; font-size: 13px; line-height: 1.55; }
+    .brief > div { padding: 1px 0; }
+    .brief b { color: var(--text); }
+    .htmx-indicator { display: none; font-size: 12px; }
+    /* показываем индикатор ТОЛЬКО когда работает его собственная кнопка (не при любом сабмите формы) */
+    .htmx-indicator.htmx-request { display: inline; }
+    .brief-loading { margin-top: 8px; padding: 9px 11px; background: #1b2333;
+      border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-size: 12px; line-height: 1.4; }
+    .brief-loading.htmx-request { display: block; }
+    button:disabled { opacity: .5; cursor: wait; }
+    button.htmx-request { opacity: .5; cursor: wait; }
+    code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    /* history */
+    .history { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 22px; }
+    .history-head { font-size: 13px; margin-bottom: 8px; }
+    .history-head .muted { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+    .runs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .run { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; min-width: 150px; }
+    .run:hover { border-color: var(--accent); }
+    .run.active { border-color: var(--accent); background: #1b2333; }
+    .run-id { font-weight: 700; font-size: 13px; }
+    .run-meta { color: var(--muted); font-size: 11px; }
+    .run-dec { color: var(--muted); font-size: 11px; }
+    /* help */
+    details.help { margin-top: 10px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; }
+    details.help > summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+    details.help p { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; }
+    details.help ol { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin: 6px 0 0; padding-left: 18px; }
+    details.help b { color: var(--text); }
+    .field-help { color: var(--muted); font-size: 11px; margin: 4px 0 0; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alpies — конструктор пайплайна</h1>
+    <p>Фаза 1 · весь эвристический конвейер на живых RSS-новостях. Меняешь критерии слева — результат на каждом шаге справа обновляется на тех же данных.</p>
+    <details class="help">
+      <summary>Как это работает? (нажми, чтобы раскрыть)</summary>
+      <p>Материал проходит <b>6 шагов по порядку</b>. Каждый шаг что-то делает с потоком и
+         передаёт результат дальше. <b>Критерии слева</b> — это настройки, которые ты крутишь;
+         <b>колонки справа</b> — что получилось после каждого шага.</p>
+      <ol>
+        <li><b>Ingest</b> — тянет свежие новости из RSS-лент (config/sources.yaml). Для
+          site-источников дочитывается <b>полный текст статьи</b> (виден по 📄 под материалом).</li>
+        <li><b>Normalize</b> — чистит заголовок, вытаскивает числа/проценты из заголовка <b>и лида тела</b>.</li>
+        <li><b>Dedup</b> — склеивает похожие новости; «почти дубли» под порогом подтверждаются <b>телом</b>.</li>
+        <li><b>Signal</b> — размечает тип сигнала (official/news) и новизну по заголовку <b>+ первому абзацу</b> (диагностика, на балл не влияет).</li>
+        <li><b>Score</b> — баллы по маркерам/типу: <b>заголовок — полный вес, тело — пониженный</b> (см. «вес тела» слева).</li>
+        <li><b>Decide</b> — по баллу решает: писать пост, наблюдать, в дайджест или пропустить.</li>
+        <li><b>Format</b> — выбирает редакционный блок для поста.</li>
+      </ol>
+      <p>Под каждым материалом есть строка <b>«почему»</b> (нажми на неё) — там видно, какое
+         правило сколько добавило к баллу или почему принято решение. Это главное: настройка
+         становится не вслепую, а «вижу причину».</p>
+    </details>
+  </header>
+
+  <div class="layout">
+    <form id="crit-form" class="panel criteria"
+          hx-post="/run" hx-target="#results" hx-swap="innerHTML"
+          hx-trigger="submit, change delay:300ms, keyup delay:500ms from:textarea">
+
+      {% set group_desc = {
+        'positive': 'Слова, которые ПОВЫШАЮТ значимость (ставки, ОФЗ, нефть, инфляция, рубль…). Вес положительный.',
+        'negative': 'Слова-шум, которые ПОНИЖАЮТ балл (обзор, сведения, проекты нормативных…). Вес отрицательный.',
+        'global_market': 'Мировые рыночные термины (brent, fed, ecb, cpi, opec, доллар…). Небольшой плюс.'
+      } %}
+
+      <!-- ЭТАП 1: ЭВРИСТИКА -->
+      <details class="stage" open>
+      <summary class="stage-head">⚙️ Эвристика<span class="stage-sub">сбор → скоринг → решение → формат</span></summary>
+      <div class="stage-body">
+
+      <h2>Dedup <span class="h2-sub">— склейка дублей</span></h2>
+      <label for="dedup_threshold">Порог схожести (Jaccard, 0–1)</label>
+      <input type="number" step="0.05" min="0" max="1" id="dedup_threshold"
+             name="dedup_threshold" value="{{ config.dedup.similarity_threshold }}">
+      <p class="field-help">Доля общих слов, при которой два заголовка считаются одной новостью.
+        <b>Ниже</b> (0.4) — склеивает агрессивнее, дублей меньше; <b>выше</b> (0.9) — только
+        почти одинаковые. Эффект виден в шаге Dedup (число ↓).</p>
+
+      <h2>Score <span class="h2-sub">— баллы значимости</span></h2>
+      <label for="threshold">Порог прохождения (score ≥)</label>
+      <input type="number" id="threshold" name="threshold" value="{{ config.scoring.threshold }}">
+      <p class="field-help">Минимальный балл для метки <b>passed</b> в шаге Score. Само решение
+        publish/skip — ниже в блоке Decide; здесь только отметка «прошёл ли по баллу».</p>
+      <p class="field-help" style="margin-top:8px;">⚙ Маркеры и эмитенты ищутся <b>по заголовку
+        вместе с телом статьи</b>. Материал без дочитанного тела в скоринг <b>не попадает</b> —
+        он в списке «не дочитано» внизу. Судим статью, а не заголовок.</p>
+      <p class="field-help" style="margin-top:8px;"><b>Группы маркеров:</b> каждое слово группы,
+        найденное в заголовке, добавляет к баллу <b>вес</b> группы (может быть отрицательным).
+        Слова — по одному в строке. В трассе видно, что и сколько добавило.</p>
+      {% for group in config.scoring.marker_groups %}
+      <div class="group">
+        <div class="group-head">
+          <strong>{{ group.name }}</strong>
+          <span><label style="display:inline;margin:0 6px 0 0;">вес</label>
+            <input type="number" name="weight_{{ loop.index0 }}" value="{{ group.weight }}"></span>
+        </div>
+        <input type="hidden" name="name_{{ loop.index0 }}" value="{{ group.name }}">
+        <textarea name="markers_{{ loop.index0 }}">{{ group.markers | join('\n') }}</textarea>
+        {% if group.name in group_desc %}<p class="field-help">{{ group_desc[group.name] }}</p>{% endif %}
+      </div>
+      {% endfor %}
+
+      <h2>Issuer watchlist <span class="h2-sub">— голубые фишки</span></h2>
+      <p class="field-help">Списки компаний. Если заголовок упоминает компанию — <b>разовый</b>
+        бонус к баллу (не за каждое совпадение). <b>tier1 приоритетнее tier2</b> (если есть обе —
+        считается только tier1). Точно как в оригинале. Компании — по одной в строке.</p>
+      <div class="group">
+        <div class="group-head">
+          <strong>tier1 (голубые фишки)</strong>
+          <span><label style="display:inline;margin:0 6px 0 0;">бонус</label>
+            <input type="number" name="issuer_tier1_bonus" value="{{ config.scoring.issuer_tier1_bonus }}"></span>
+        </div>
+        <textarea name="issuer_tier1">{{ config.scoring.issuer_tier1 | join('\n') }}</textarea>
+        <p class="field-help">Топ-эмитенты (Сбер, Газпром, Лукойл…). Бонус по умолчанию +5.</p>
+      </div>
+      <div class="group">
+        <div class="group-head">
+          <strong>tier2 (второй эшелон)</strong>
+          <span><label style="display:inline;margin:0 6px 0 0;">бонус</label>
+            <input type="number" name="issuer_tier2_bonus" value="{{ config.scoring.issuer_tier2_bonus }}"></span>
+        </div>
+        <textarea name="issuer_tier2">{{ config.scoring.issuer_tier2 | join('\n') }}</textarea>
+        <p class="field-help">Компании второго эшелона (Русал, ПИК, Мечел…). Бонус по умолчанию +3.</p>
+      </div>
+
+      <h2>Decide <span class="h2-sub">— писать или нет</span></h2>
+      <div class="row">
+        <div><label>publish ≥</label>
+          <input type="number" name="publish_threshold" value="{{ config.decide.publish_threshold }}"></div>
+        <div><label>watchlist ≥</label>
+          <input type="number" name="watchlist_threshold" value="{{ config.decide.watchlist_threshold }}"></div>
+        <div><label>digest ≥</label>
+          <input type="number" name="digest_threshold" value="{{ config.decide.digest_threshold }}"></div>
+      </div>
+      <p class="field-help">Балл сравнивается с порогами сверху вниз: <b>≥ publish</b> → пост
+        (💚 идёт в LLM-бриф); иначе <b>≥ watchlist</b> → наблюдать; иначе <b>≥ digest</b> → в
+        подборку; ниже — <b>skip</b>. Опусти publish, чтобы больше материалов шло в брифы.</p>
+
+      <h2>Format <span class="h2-sub">— редакционный блок</span></h2>
+      <label for="default_format">Формат по умолчанию</label>
+      <input type="text" id="default_format" name="default_format" value="{{ config.fmt.default_format }}">
+      <p class="field-help">Какой блок присвоить, если ни одно правило «маркер → формат» не
+        сработало. Варианты в оригинале: market_navigation, explanatory_analysis,
+        forecast_analysis, trading_analysis. (Сами правила пока в коде.)</p>
+
+      <div class="stage-actions">
+        <button type="submit">Пересчитать</button>
+        <button type="submit" name="refresh" value="1" class="secondary"
+                hx-indicator="#refresh-load" hx-disabled-elt="this"
+                title="Заново загрузить новости из RSS-лент">↻ Обновить из источников</button>
+        <div id="refresh-load" class="htmx-indicator brief-loading">
+          ⏳ Заново тяну ленты… дочитка тел пойдёт в фоне (прогресс-бар справа ↗).
+        </div>
+        <button type="button" class="secondary"
+                hx-post="/save" hx-include="closest form" hx-target="#history" hx-swap="innerHTML"
+                title="Сохранить снимок входа и критериев в БД">💾 Сохранить прогон</button>
+        <p class="primary-note">«Пересчитать» — применить критерии к загруженным новостям.
+          «Обновить» — стянуть свежие ленты (дочитка в фоне). «Сохранить» — снимок в БД.</p>
+      </div>
+      </div>
+      </details>
+
+      <!-- ЭТАП 2: FACTUAL BRIEF -->
+      <details class="stage">
+      <summary class="stage-head">🧠 Factual Brief<span class="stage-sub">LLM · генерация фактов</span></summary>
+      <div class="stage-body">
+      <p class="field-help">Шаг генерации нейтральных фактов моделью. Правь модель/промт →
+        жми «🧠 Собрать факт-брифы» → смотри результат справа. Кэшируется по промту.</p>
+
+      <label for="llm_model">Модель</label>
+      <select id="llm_model" name="llm_model">
+        {% for m in available_models %}
+        <option value="{{ m }}" {{ 'selected' if m == brief_config.model else '' }}>{{ m }}</option>
+        {% endfor %}
+      </select>
+      <p class="field-help"><b>gpt-4o-mini</b> — дёшево и быстро, хватает для извлечения фактов.
+        <b>gpt-4o / 4.1</b> — дороже и умнее, для сложных формулировок.</p>
+
+      <label for="llm_system">Мастер-промт (system)</label>
+      <textarea id="llm_system" name="llm_system" style="min-height:100px;">{{ brief_config.system_prompt }}</textarea>
+      <p class="field-help">Главная инструкция модели — «кто она и что делает». Здесь задаётся
+        роль (выделять факты), тон и запреты (без интерпретаций). Влияет на ВСЕ брифы.</p>
+
+      <label for="llm_template">Шаблон промта (user)</label>
+      <textarea id="llm_template" name="llm_template" style="min-height:100px;">{{ brief_config.user_template }}</textarea>
+      <p class="field-help">Что подаётся модели по каждому материалу. Вместо плейсхолдеров в
+        фигурных скобках автоматически подставляются данные новости:</p>
+      <ul class="ph-list">
+        <li><code>{title}</code> — заголовок новости (очищенный)</li>
+        <li><code>{source}</code> — название источника (напр. «Банк России»)</li>
+        <li><code>{lang}</code> — язык материала (ru / en)</li>
+        <li><code>{numbers}</code> — числа из заголовка (18%, 50 млрд…) или «—»</li>
+        <li><code>{url}</code> — ссылка на новость</li>
+        <li><code>{text}</code> — <b>полный текст статьи</b> (дочитывается автоматически перед сбором брифов) или «—»</li>
+      </ul>
+      <p class="field-help">Можно убрать/добавить любые — кривой шаблон не ломает (подставится
+        как есть). Неизвестный плейсхолдер останется текстом.</p>
+
+      <div class="row">
+        <div><label for="llm_temperature">temperature</label>
+          <input type="number" step="0.1" min="0" max="2" id="llm_temperature"
+                 name="llm_temperature" value="{{ brief_config.temperature }}"></div>
+        <div><label for="llm_top_p">top_p</label>
+          <input type="number" step="0.05" min="0" max="1" id="llm_top_p"
+                 name="llm_top_p" value="{{ brief_config.top_p }}"></div>
+      </div>
+      <p class="field-help"><b>temperature</b> (0–2): 0 — строго и предсказуемо (для фактов лучше
+        низкая, 0.0–0.3), выше — разнообразнее и «креативнее». <b>top_p</b> (0–1): альтернативный
+        способ ограничить разброс; 1.0 = выключено. Обычно крутят что-то одно.</p>
+
+      <div class="row">
+        <div><label for="llm_max_tokens">max_tokens</label>
+          <input type="number" id="llm_max_tokens" name="llm_max_tokens" value="{{ brief_config.max_tokens }}"></div>
+        <div><label for="llm_limit">кандидатов за раз</label>
+          <input type="number" min="1" max="20" id="llm_limit" name="llm_limit" value="{{ brief_config.limit }}"></div>
+      </div>
+      <p class="field-help"><b>max_tokens</b> — потолок длины ответа модели (для короткого брифа
+        хватает 400–800). <b>кандидатов за раз</b> — сколько топ publish-материалов брифовать за
+        один клик (больше = дороже и дольше).</p>
+
+      <div class="stage-actions">
+        <button type="button" class="secondary" id="brief-btn"
+                hx-post="/brief" hx-include="closest form" hx-target="#briefs" hx-swap="innerHTML"
+                hx-indicator="#brief-load-left" hx-disabled-elt="this"
+                title="LLM соберёт нейтральные факты по топ publish-кандидатам">🧠 Собрать факт-брифы (LLM)</button>
+        <div id="brief-load-left" class="htmx-indicator brief-loading">
+          ⏳ Собираю факт-брифы через LLM — несколько секунд… (результат справа ↗)
+        </div>
+      </div>
+      </div>
+      </details>
+
+      <!-- ЭТАП 3: ANALYTICAL BRIEF -->
+      <details class="stage">
+      <summary class="stage-head">📊 Analytical Brief<span class="stage-sub">LLM · факты → смысл</span></summary>
+      <div class="stage-body">
+      <p class="field-help">Второй LLM-шаг: превращает <b>факт-бриф</b> в рыночный смысл
+        (контекст, механика, сценарии, активы, тезис). Работает по кандидатам, у которых уже
+        собран факт-бриф — сначала жми «Собрать факт-брифы», потом «Собрать аналитику».</p>
+
+      <label for="an_model">Модель</label>
+      <select id="an_model" name="an_model">
+        {% for m in available_models %}
+        <option value="{{ m }}" {{ 'selected' if m == analytical_config.model else '' }}>{{ m }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="an_system">Мастер-промт (system)</label>
+      <textarea id="an_system" name="an_system" style="min-height:100px;">{{ analytical_config.system_prompt }}</textarea>
+      <p class="field-help">Роль модели-аналитика: как трактовать факты, что обязательно назвать
+        (конкретный канал влияния), чего избегать (общие фразы).</p>
+
+      <label for="an_template">Шаблон промта (user)</label>
+      <textarea id="an_template" name="an_template" style="min-height:100px;">{{ analytical_config.user_template }}</textarea>
+      <p class="field-help">Что подаётся модели. Плейсхолдеры берутся <b>из факт-брифа</b>:</p>
+      <ul class="ph-list">
+        <li><code>{event}</code> — событие из факт-брифа</li>
+        <li><code>{facts}</code> — нейтральная выжимка фактов</li>
+        <li><code>{numbers}</code> — цифры из факт-брифа</li>
+        <li><code>{participants}</code> — участники</li>
+        <li><code>{assets}</code> — активы (по фактам)</li>
+        <li><code>{title}</code>, <code>{source}</code> — заголовок и источник</li>
+      </ul>
+
+      <div class="row">
+        <div><label for="an_temperature">temperature</label>
+          <input type="number" step="0.1" min="0" max="2" id="an_temperature"
+                 name="an_temperature" value="{{ analytical_config.temperature }}"></div>
+        <div><label for="an_top_p">top_p</label>
+          <input type="number" step="0.05" min="0" max="1" id="an_top_p"
+                 name="an_top_p" value="{{ analytical_config.top_p }}"></div>
+      </div>
+      <p class="field-help">Для аналитики можно чуть выше (0.3–0.5), чем для фактов — нужны
+        связные формулировки, а не только сухая выборка.</p>
+
+      <div class="row">
+        <div><label for="an_max_tokens">max_tokens</label>
+          <input type="number" id="an_max_tokens" name="an_max_tokens" value="{{ analytical_config.max_tokens }}"></div>
+        <div><label for="an_limit">кандидатов за раз</label>
+          <input type="number" min="1" max="20" id="an_limit" name="an_limit" value="{{ analytical_config.limit }}"></div>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" class="secondary" id="an-btn"
+                hx-post="/analytical" hx-include="closest form" hx-target="#analytical" hx-swap="innerHTML"
+                hx-indicator="#an-load-left" hx-disabled-elt="this"
+                title="LLM превратит факты в рыночный смысл (нужен собранный факт-бриф)">📊 Собрать аналитику (LLM)</button>
+        <div id="an-load-left" class="htmx-indicator brief-loading">
+          ⏳ Собираю аналитику через LLM — несколько секунд… (результат справа ↗)
+        </div>
+      </div>
+      </div>
+      </details>
+
+      <!-- ЭТАП 4: DRAFT + АВТОР -->
+      <details class="stage">
+      <summary class="stage-head">✍️ Draft<span class="stage-sub">LLM · текст поста + автор</span></summary>
+      <div class="stage-body">
+
+      <h2>Автор-персона <span class="h2-sub">— голос поста</span></h2>
+      <p class="field-help">Личность автора вплетается в промт Draft — writer пишет «в характере».
+        Выбери одну из трёх личностей (как в оригинале) — поля ниже подставятся; их можно доправить.
+        Меняешь оси → меняется наклон и тон поста.</p>
+
+      <label for="author_preset">Личность</label>
+      <select id="author_preset" name="author_preset"
+              hx-get="/author-preset" hx-include="this"
+              hx-target="#author-fields" hx-swap="innerHTML">
+        {% for pid, label in author_presets %}
+        <option value="{{ pid }}" {{ 'selected' if pid == current_preset else '' }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <p class="field-help"><b>Macro Desk</b> — широкий макро/рынки, спокойный разбор.
+        <b>Банкстер</b> — денежно-кредитная система, тёплый институциональный тон.
+        <b>Петроллиум</b> — энергия/геополитика, острый трейдерский голос.</p>
+
+      <div id="author-fields">
+        {% include "_author_fields.html" %}
+      </div>
+
+      <h2>LLM · Draft <span class="h2-sub">— текст поста</span></h2>
+      <p class="field-help">Кульминация флоу: writer пишет готовый Telegram-пост <b>только по
+        брифам</b> (факты + аналитика) и формату — не по исходной статье, без перевода. Нужны
+        собранные оба брифа: сначала «факты» → «аналитика» → потом «сгенерировать пост».</p>
+
+      <label for="dr_model">Модель</label>
+      <select id="dr_model" name="dr_model">
+        {% for m in available_models %}
+        <option value="{{ m }}" {{ 'selected' if m == draft_config.model else '' }}>{{ m }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="dr_system">Мастер-промт (system)</label>
+      <textarea id="dr_system" name="dr_system" style="min-height:110px;">{{ draft_config.system_prompt }}</textarea>
+      <p class="field-help">Голос автора: тон, структура поста, запреты (не как RSS, не как
+        перевод, ничего сверх брифов). Влияет на стиль всех постов.</p>
+
+      <label for="dr_template">Шаблон промта (user)</label>
+      <textarea id="dr_template" name="dr_template" style="min-height:120px;">{{ draft_config.user_template }}</textarea>
+      <p class="field-help">Что подаётся модели. Плейсхолдеры из обоих брифов:</p>
+      <ul class="ph-list">
+        <li><code>{event}</code> <code>{facts}</code> <code>{numbers}</code> — из факт-брифа</li>
+        <li><code>{thesis}</code> <code>{context}</code> <code>{mechanics}</code> <code>{assets}</code> — из аналитики</li>
+        <li><code>{format}</code> — редакционный блок; <code>{title}</code> <code>{source}</code></li>
+      </ul>
+
+      <div class="row">
+        <div><label for="dr_temperature">temperature</label>
+          <input type="number" step="0.1" min="0" max="2" id="dr_temperature"
+                 name="dr_temperature" value="{{ draft_config.temperature }}"></div>
+        <div><label for="dr_top_p">top_p</label>
+          <input type="number" step="0.05" min="0" max="1" id="dr_top_p"
+                 name="dr_top_p" value="{{ draft_config.top_p }}"></div>
+      </div>
+      <p class="field-help">Для текста поста ставь повыше (0.5–0.8) — нужен живой язык, а не сухая
+        выборка. Слишком высоко (>1) — начнёт «фантазировать».</p>
+
+      <div class="row">
+        <div><label for="dr_max_tokens">max_tokens</label>
+          <input type="number" id="dr_max_tokens" name="dr_max_tokens" value="{{ draft_config.max_tokens }}"></div>
+        <div><label for="dr_limit">кандидатов за раз</label>
+          <input type="number" min="1" max="20" id="dr_limit" name="dr_limit" value="{{ draft_config.limit }}"></div>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" class="secondary" id="dr-btn"
+                hx-post="/draft" hx-include="closest form" hx-target="#draft" hx-swap="innerHTML"
+                hx-indicator="#dr-load-left" hx-disabled-elt="this"
+                title="LLM напишет пост по факт-брифу и аналитике">✍️ Сгенерировать пост (LLM)</button>
+        <div id="dr-load-left" class="htmx-indicator brief-loading">
+          ⏳ Пишу пост через LLM — несколько секунд… (результат справа ↗)
+        </div>
+        <p class="primary-note">Нужны собранные факт-бриф и аналитика. Пост пишется по брифам
+          и формату — не по исходной статье.</p>
+      </div>
+      </div>
+      </details>
+    </form>
+
+    <div class="panel results">
+      <div id="enrich-status" hx-get="/enrich-status" hx-trigger="load, enrichStarted from:body" hx-swap="innerHTML"></div>
+      <div id="llm-usage" hx-get="/usage" hx-trigger="load, usageChanged from:body" hx-swap="innerHTML"></div>
+      <div id="history" class="history">
+        {% include "_history.html" %}
+      </div>
+      <div class="briefs-panel">
+        <div class="step-head"><h3>Factual Brief (LLM)</h3></div>
+        <p class="step-desc">Следующий этап флоу оригинала: LLM (OpenAI) вытаскивает нейтральные
+          факты по топ publish-кандидатам. Запуск по кнопке «Собрать факт-брифы» слева.</p>
+        <span id="brief-load" class="htmx-indicator muted">⏳ собираю брифы…</span>
+        <div id="briefs"></div>
+      </div>
+      <div class="briefs-panel">
+        <div class="step-head"><h3>Analytical Brief (LLM)</h3></div>
+        <p class="step-desc">Факты → рыночный смысл: контекст, механика влияния, сценарии, активы,
+          главный тезис. Запуск кнопкой «Собрать аналитику» слева (нужен собранный факт-бриф).</p>
+        <div id="analytical"></div>
+      </div>
+      <div class="briefs-panel">
+        <div class="step-head"><h3>Draft — текст поста (LLM)</h3></div>
+        <p class="step-desc">Готовый Telegram-пост по обоим брифам и формату. Запуск кнопкой
+          «Сгенерировать пост» слева (нужны факт-бриф и аналитика).</p>
+        <div id="draft"></div>
+      </div>
+      <div id="results">
+        {% include "_results.html" %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

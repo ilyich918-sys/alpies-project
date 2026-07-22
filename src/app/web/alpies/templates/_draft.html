@@ -1,0 +1,21 @@
+{% if dr.status == 'no_key' %}
+<p class="field-help">🔌 LLM не подключён: {{ dr.note }}. Задай <code>OPENAI_API_KEY</code>.</p>
+{% elif dr.status == 'no_briefs' %}
+<p class="field-help">{{ dr.note }}.</p>
+{% elif dr.status == 'empty' %}
+<p class="field-help">{{ dr.note }} — опусти порог Decide → publish.</p>
+{% else %}
+<p class="notes">✍️ {{ dr.note }} · модель <b>{{ dr.config.model }}</b> · temp {{ dr.config.temperature }} · max_tokens {{ dr.config.max_tokens }}</p>
+{% for it in dr['items'] %}
+<div class="cand">
+  <div class="cand-title">{{ it.cand.clean_title or it.cand.item.title }}
+    <div class="cand-src">{{ it.cand.item.source_name }} · формат {{ it.cand.fmt }} · score {{ it.cand.score }}</div>
+  </div>
+  {% if it.text %}
+  <div class="draft-text">{{ it.text }}</div>
+  {% else %}
+  <div class="field-help">пост не сгенерился (ошибка LLM)</div>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}

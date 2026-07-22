@@ -1,0 +1,29 @@
+{% if usage.total.calls %}
+<details class="usage-panel">
+  <summary class="usage-head">💸 Расходы LLM — ≈ {{ '%.2f' | format(usage.total.rub) }} ₽
+    <span class="usage-sub">{{ usage.total.tokens }} ток. · {{ usage.total.calls }} вызовов · развернуть по этапам</span>
+  </summary>
+  <table class="usage-table">
+    <thead><tr><th>Этап</th><th>Вызовов</th><th>Токены (in / out)</th><th>≈ ₽</th></tr></thead>
+    <tbody>
+      {% for r in usage.rows %}
+      <tr>
+        <td>{{ r.stage }}</td>
+        <td class="num">{{ r.calls }}</td>
+        <td class="num">{{ r.tokens }} <span class="muted">({{ r.prompt }} / {{ r.completion }})</span></td>
+        <td class="num">{{ '%.2f' | format(r.rub) }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="usage-total">
+        <td>Итого</td>
+        <td class="num">{{ usage.total.calls }}</td>
+        <td class="num">{{ usage.total.tokens }}</td>
+        <td class="num">{{ '%.2f' | format(usage.total.rub) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="usage-note">Токены — из ответа OpenAI (реальные). Курс <b>{{ '%.2f' | format(usage.rate) }} ₽/$</b>
+    (источник: {{ usage.rate_source }}). Цены моделей — из таблицы (у OpenAI нет API цен), правь под факт.
+    Накоплено за сессию сервера. «Парсинг» — LLM-подбор ссылок и извлечение статей при сборе.</p>
+</details>
+{% endif %}
