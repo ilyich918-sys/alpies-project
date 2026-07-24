@@ -23,6 +23,8 @@ class Source(BaseModel):
     # Опц. regex статейных ссылок (выводится из примера статьи) — если задан,
     # discovery берёт его напрямую, без LLM-угадывания.
     article_pattern: str | None = None
+    # Тело статьи лежит в PDF (HTML — пустой каркас): брать PDF-ссылку со страницы.
+    body_from_pdf: bool = False
     reliability_tier: str = "medium"  # high | medium | low
     language: str = "ru"              # ru | en (проставляется в SourceItem.lang)
     # Метаданные для сигнального движка (типизация), как в alpies.

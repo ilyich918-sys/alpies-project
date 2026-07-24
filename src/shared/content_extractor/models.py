@@ -31,6 +31,9 @@ class SiteRecipe:
     listing_url: str = ""
     source: str = ""      # llm | manual
     verified: bool = False
+    # Тело статьи лежит в PDF (HTML — пустой каркас): брать PDF-ссылку со страницы,
+    # даже если trafilatura вытащила из HTML немного текста (дата/навигация).
+    prefer_pdf: bool = False
     # Эскалация: минимальный рабочий тир фетча для домена.
     #   0 = static, 1 = Playwright, 2 = camoufox (anti-detect), 3 = unblocker.
     # Ставится автоматически (нашли самый дешёвый рабочий → дальше сразу на нём).

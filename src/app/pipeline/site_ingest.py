@@ -26,20 +26,23 @@ def _item_id(source_id: str, url: str) -> str:
 
 
 def _seed_recipes(sources: list[Source]) -> None:
-    """Посев рецептов из article_pattern конфига (готовый паттерн → без LLM)."""
+    """Посев рецептов из конфига (готовый article_pattern и/или флаг body_from_pdf)."""
     ext = get_extractor()
     if not ext.store:
         return
     for s in sources:
-        if not s.article_pattern:
+        if not (s.article_pattern or s.body_from_pdf):
             continue
         domain = urlparse(s.listing_url).netloc.lower()
         rec = ext.store.get(domain)
-        if rec and rec.url_pattern:
+        if rec and (rec.url_pattern or rec.prefer_pdf):
             continue  # уже есть — не перетираем
         ext.store.put(SiteRecipe(
-            domain=domain, url_pattern=s.article_pattern, listing_url=s.listing_url,
-            source="manual", verified=True, min_tier=2,  # злые сайты → сразу camoufox
+            domain=domain, url_pattern=s.article_pattern or "", listing_url=s.listing_url,
+            source="manual", verified=True, prefer_pdf=s.body_from_pdf,
+            # источники с готовым паттерном обычно «злые» → сразу camoufox;
+            # PDF-источники (Минэк) берутся статикой → тир 0.
+            min_tier=2 if s.article_pattern else 0,
         ))
 
 

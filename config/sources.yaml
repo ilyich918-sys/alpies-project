@@ -139,6 +139,7 @@ sources:
     name: "Минэкономразвития России"
     method: site
     listing_url: "https://economy.gov.ru"
+    body_from_pdf: true   # HTML — пустой каркас, тело эконом-обзоров лежит в PDF
     reliability_tier: high
     source_type: official
     primary_status: official

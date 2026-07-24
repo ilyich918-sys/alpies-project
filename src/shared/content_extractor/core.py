@@ -19,8 +19,9 @@ from urllib.parse import urljoin, urlparse
 
 import trafilatura
 
-from ._fetch import USER_AGENT, fetch_html
+from ._fetch import USER_AGENT, fetch_bytes, fetch_html
 from .models import ExtractedArticle, SiteRecipe
+from .pdf import extract_pdf_text, find_pdf_link, is_pdf_url, pdf_title
 from .store import RecipeStore, SeenStore
 
 # LLM ВЫБИРАЕТ ссылки-статьи из списка (возвращает подмножество hrefs).
@@ -64,6 +65,8 @@ class ContentExtractor:
         min_chars: int = 200,
         llm_html_limit: int = 12000,
         stale_min_hrefs: int = 15,   # рецепт «сломан», если поймал 0 при ≥ этого числа ссылок
+        pdf_enabled: bool = True,        # дочитывать тело из PDF (Минэк/IMF/LBMA)
+        pdf_max_bytes: int = 25_000_000,
     ):
         self.store = store
         self.seen_store = seen_store
@@ -74,6 +77,8 @@ class ContentExtractor:
         self.insecure_ssl = insecure_ssl
         self.min_chars = min_chars
         self.llm_html_limit = llm_html_limit
+        self.pdf_enabled = pdf_enabled
+        self.pdf_max_bytes = pdf_max_bytes
 
     @property
     def max_tier(self) -> int:
@@ -138,19 +143,55 @@ class ContentExtractor:
             art.error = f"llm: {exc}"
         return art
 
+    async def _extract_pdf(self, pdf_url: str, *, source_url: Optional[str] = None) -> ExtractedArticle:
+        """Скачать PDF и извлечь текст → тело статьи (source_url — исходная HTML-страница)."""
+        out_url = source_url or pdf_url
+        ua = USER_AGENT
+        r = self._recipe(_domain(pdf_url))
+        if r and r.user_agent:
+            ua = r.user_agent
+        try:
+            data = await asyncio.to_thread(
+                fetch_bytes, pdf_url,
+                insecure_ssl=self.insecure_ssl, user_agent=ua, max_bytes=self.pdf_max_bytes,
+            )
+            text = await asyncio.to_thread(extract_pdf_text, data)
+            title = await asyncio.to_thread(pdf_title, data)
+        except Exception as exc:  # noqa: BLE001
+            return ExtractedArticle(url=out_url, method="pdf-error", error=f"pdf: {exc}")
+        return ExtractedArticle(
+            url=out_url, title=title, text=text, method="pdf",
+            chars=len(text), ok=len(text) >= self.min_chars,
+        )
+
     async def extract_article(
         self, url: str, *, html: Optional[str] = None,
         use_llm_fallback: bool = True, min_tier: Optional[int] = None,
     ) -> ExtractedArticle:
-        """Эскалация тиров: static → render → anti-detect, затем LLM-fallback.
+        """Эскалация: static → render → anti-detect → PDF-дочитка → LLM-fallback.
 
         min_tier — с какого тира начинать (напр. 1, чтобы сразу браузер, минуя статику).
         """
+        domain = _domain(url)
+        recipe = self._recipe(domain)
+        prefer_pdf = bool(self.pdf_enabled and recipe and recipe.prefer_pdf)
+
         if html is not None:
             art = await asyncio.to_thread(self.extract_from_html, url, html)
+            if self.pdf_enabled and (prefer_pdf or not art.ok):  # тело в PDF или HTML тонкий
+                pdf_url = find_pdf_link(url, html)
+                if pdf_url:
+                    pdf_art = await self._extract_pdf(pdf_url, source_url=url)
+                    if pdf_art.ok:
+                        if not pdf_art.title and art.title:  # заголовок из HTML, если в PDF нет
+                            pdf_art.title = art.title
+                        return pdf_art
             return await self._llm_fallback(url, html, art) if use_llm_fallback else art
 
-        domain = _domain(url)
+        # URL ведёт прямо на PDF (IMF/LBMA-отчёты) → сразу PDF-путь, минуя тиры/trafilatura.
+        if self.pdf_enabled and is_pdf_url(url):
+            return await self._extract_pdf(url)
+
         start = self._min_tier(domain) if min_tier is None else max(min_tier, self._min_tier(domain))
         best = ExtractedArticle(url=url, method="blocked")
         best_html = ""
@@ -165,10 +206,24 @@ class ContentExtractor:
                 art.method = f"trafilatura@tier{tier}"
             if art.ok:
                 self._remember_tier(domain, tier)
-                return art
-            if not looks_blocked(h):     # достучались, но текста мало — кандидат на LLM
+                if not prefer_pdf:
+                    return art
+                best, best_html = art, h  # тело возьмём из PDF, HTML — запасной вариант
+                break
+            if not looks_blocked(h):     # достучались, но текста мало — кандидат на PDF/LLM
                 best, best_html = art, h
             # иначе заблокировано → поднимаемся тиром выше
+
+        # HTML-каркас (Минэк-подобные) или тонкое тело → ищем PDF-ссылку на странице.
+        if self.pdf_enabled and best_html and (prefer_pdf or not best.ok):
+            pdf_url = find_pdf_link(url, best_html)
+            if pdf_url:
+                pdf_art = await self._extract_pdf(pdf_url, source_url=url)
+                if pdf_art.ok:
+                    if not pdf_art.title and best.title:  # заголовок из HTML, если в PDF нет
+                        pdf_art.title = best.title
+                    return pdf_art
+
         if use_llm_fallback:
             return await self._llm_fallback(url, best_html, best)
         return best

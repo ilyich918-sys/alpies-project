@@ -6,6 +6,7 @@ pydantic>=2
 PyYAML
 certifi                        # CA bundle for RSS fetch (infrastructure/fetch/rss.py)
 trafilatura                    # article-text extraction (shared/content_extractor)
+pypdf                          # PDF body extraction (shared/content_extractor/pdf.py)
 playwright                     # optional JS-render fetcher (needs: playwright install chromium)
 
 # Web (FastAPI scaffolding)

@@ -30,3 +30,15 @@ def fetch_html(url: str, *, timeout: float = 20.0, insecure_ssl: bool = False,
     request = Request(url, headers={"User-Agent": user_agent})
     with urlopen(request, timeout=timeout, context=_ssl_context(insecure_ssl)) as response:
         return response.read().decode("utf-8", "ignore")
+
+
+def fetch_bytes(url: str, *, timeout: float = 30.0, insecure_ssl: bool = False,
+                user_agent: str = USER_AGENT, max_bytes: int = 25_000_000) -> bytes:
+    """Скачать бинарь (напр. PDF) с ограничением размера (защита от гигантских файлов)."""
+    request = Request(url, headers={"User-Agent": user_agent,
+                                    "Accept": "application/pdf,application/octet-stream,*/*"})
+    with urlopen(request, timeout=timeout, context=_ssl_context(insecure_ssl)) as response:
+        data = response.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ValueError(f"файл больше лимита {max_bytes} байт")
+    return data
