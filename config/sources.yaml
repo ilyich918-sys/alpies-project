@@ -147,7 +147,8 @@ sources:
   - id: fns_site
     name: "ФНС России"
     method: site
-    listing_url: "https://www.nalog.gov.ru"
+    listing_url: "https://www.nalog.gov.ru/rn77/news/activities_fts/"
+    article_pattern: '/news/[^/]+/\d+/?$'
     reliability_tier: high
     source_type: official
     primary_status: official
@@ -156,7 +157,8 @@ sources:
   - id: nkr_site
     name: "НКР"
     method: site
-    listing_url: "https://ratings.ru"
+    listing_url: "https://ratings.ru/ratings/press-releases/"
+    article_pattern: '/ratings/press-releases/[^/]+/?$'
     reliability_tier: medium
     source_type: rating_agency
     primary_status: media
@@ -174,7 +176,8 @@ sources:
   - id: prime_site
     name: "Прайм"
     method: site
-    listing_url: "https://1prime.ru"
+    listing_url: "https://1prime.ru/news/"
+    article_pattern: '/\d{8}/[^/]+\.html$'
     reliability_tier: medium
     source_type: media
     primary_status: media
@@ -220,27 +223,19 @@ sources:
   - id: sec_site
     name: "U.S. SEC"
     method: site
-    listing_url: "https://www.sec.gov"
+    listing_url: "https://www.sec.gov/newsroom/press-releases"
+    article_pattern: '/newsroom/press-releases/\d{4}-\d+-[^/]+$'
     reliability_tier: high
     language: en
     source_type: official
     primary_status: official
     enabled: true
 
-  - id: businesswire_site
-    name: "BusinessWire"
-    method: site
-    listing_url: "https://www.businesswire.com"
-    reliability_tier: medium
-    language: en
-    source_type: media
-    primary_status: media
-    enabled: true
-
   - id: wgc_site
     name: "World Gold Council"
     method: site
-    listing_url: "https://www.gold.org"
+    listing_url: "https://www.gold.org/goldhub/research"
+    article_pattern: '/goldhub/research/[^/]+/[^/]+/?$'
     reliability_tier: high
     language: en
     source_type: industry_body
@@ -312,7 +307,9 @@ sources:
   - id: forbes_site
     name: "Forbes"
     method: site
-    listing_url: "https://www.forbes.ru/svoi-biznes"
+    # Общая лента (не только /svoi-biznes): паттерн матчит статьи любого раздела
+    # (/tekhnologii, /finansy и т.д.) — берём широкий листинг главной.
+    listing_url: "https://www.forbes.ru/"
     article_pattern: '/\d{5,}-[a-z0-9-]+$'
     reliability_tier: medium
     source_type: media
