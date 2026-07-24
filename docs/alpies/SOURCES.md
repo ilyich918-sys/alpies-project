@@ -201,10 +201,10 @@ government.ru (TLS/гео), ЕМИСС (хаб), e-disclosure (ServicePipe), Blo
 
 **Прочее:**
 - **LBMA (`lbma_site`)** — тянет HTML-статьи `/articles/`, а не PDF-отчёты (см. «частично» выше).
-- **Часовой пояс EN-источников** — сейчас дефолт UTC (RU→Москва). Сама дата статьи берётся из
-  её timestamp (корректно), но граница «сегодня» для EN по UTC → у Fed/SEC/ECB и т.п. около их
-  полуночи возможен сдвиг на день. Фикс: проставить `timezone` в конфиге (Fed/SEC→America/New_York,
-  ECB→Europe/Berlin, WGC/LBMA→Europe/London, BIS→Europe/Zurich).
+- ~~Часовой пояс EN-источников~~ — **РЕШЕНО (2026-07-24).** Проставлены `timezone` в конфиге:
+  Fed/BLS/EIA/WorldBank/SEC/IMF→`America/New_York`, ECB→`Europe/Berlin`,
+  WGC/LBMA/Reuters→`Europe/London`, BIS→`Europe/Zurich`. RU-источники → `Europe/Moscow` (дефолт).
+  Граница «сегодня» теперь считается в локальном поясе каждого источника.
 
 ## Как проверить живьём
 

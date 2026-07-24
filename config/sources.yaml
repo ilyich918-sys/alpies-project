@@ -92,6 +92,7 @@ sources:
     rss_url: "https://www.federalreserve.gov/feeds/press_all.xml"
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -101,6 +102,7 @@ sources:
     rss_url: "https://www.ecb.europa.eu/rss/press.html"
     reliability_tier: high
     language: en
+    timezone: "Europe/Berlin"
     source_type: official
     primary_status: official
     enabled: true
@@ -110,6 +112,7 @@ sources:
     rss_url: "https://www.bls.gov/feed/bls_latest.rss"
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -119,6 +122,7 @@ sources:
     rss_url: "https://www.eia.gov/rss/press_rss.xml"
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -223,6 +227,7 @@ sources:
     article_pattern: 'blogs\.worldbank\.org/en/[^/#?]+/[^/#?]+/?$'
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -234,6 +239,7 @@ sources:
     article_pattern: '/newsroom/press-releases/\d{4}-\d+-[^/]+$'
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -245,6 +251,7 @@ sources:
     article_pattern: '/goldhub/research/[^/]+/[^/]+/?$'
     reliability_tier: high
     language: en
+    timezone: "Europe/London"
     source_type: industry_body
     primary_status: media
     enabled: true
@@ -255,6 +262,7 @@ sources:
     listing_url: "https://www.lbma.org.uk"
     reliability_tier: high
     language: en
+    timezone: "Europe/London"
     source_type: industry_body
     primary_status: media
     enabled: true
@@ -265,6 +273,7 @@ sources:
     listing_url: "https://www.imf.org/en/News/Articles"
     reliability_tier: high
     language: en
+    timezone: "America/New_York"
     source_type: official
     primary_status: official
     enabled: true
@@ -278,6 +287,7 @@ sources:
     article_pattern: '/press/p\d+\w*\.htm(?:[?#]|$)'
     reliability_tier: high
     language: en
+    timezone: "Europe/Zurich"
     source_type: official
     primary_status: official
     enabled: true
@@ -290,6 +300,7 @@ sources:
     article_pattern: '-\d{4}-\d{2}-\d{2}/?$'
     reliability_tier: high
     language: en
+    timezone: "Europe/London"
     source_type: media
     primary_status: newswire
     enabled: true
