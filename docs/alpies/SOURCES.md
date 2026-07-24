@@ -90,7 +90,7 @@
 | `wgc_site` | World Gold Council | https://www.gold.org/goldhub/research | паттерн `/goldhub/research/[^/]+/[^/]+/?$` | ✅ 2 статьи, 4594 симв |
 | `minfin_site` | Минфин России | https://minfin.gov.ru | LLM | 🟢 включён |
 | `vedomosti_site` | Ведомости | https://www.vedomosti.ru | LLM | 🟢 включён |
-| `moex_site` | Московская биржа | https://www.moex.com/ru/news/ | LLM | 🟢 включён |
+| `moex_site` | Московская биржа | https://www.moex.com/ru/news/ | паттерн `/n\d+` (браузер) | ✅ 4 статьи, с датой |
 | `frank_media_site` | Frank Media | https://frankmedia.ru/news | LLM | 🟢 включён |
 | `bcs_express_site` | БКС Экспресс | https://bcs-express.ru/category | LLM | 🟢 включён |
 | `bis_site` | Bank for International Settlements | https://www.bis.org/press/index.htm | LLM | 🟢 включён |
@@ -180,10 +180,11 @@ government.ru (TLS/гео), ЕМИСС (хаб), e-disclosure (ServicePipe), Blo
 извлекается почти везде (14 site + 13 RSS); «старых» в прогоне — это норм (дата нашлась,
 статья просто не сегодняшняя). Реальные проблемы:
 
-**По дате (нужно спец-извлечение):**
-- **MOEX (`moex_site`)** — 2 материала **без даты** (нет ни в URL, ни в trafilatura).
-  Единственный настоящий «дата не определена». Нужен разбор страницы MOEX — где у них дата
-  публикации — и спец-извлечение под ресурс.
+**По дате:**
+- ~~MOEX (`moex_site`)~~ — **РЕШЕНО (2026-07-24).** Проблема была не в дате, а в discovery:
+  лента `/ru/news/` JS-рендерная, LLM хватал CSS-ассеты (у них нет даты). Фикс — точный
+  `article_pattern: '/n\d+(?:[?#]|$)'` + браузерный тир: теперь тянет реальные статьи `/n<id>`,
+  дата берётся trafilatura (проверено: 4 статьи сегодня, 0 без даты).
 
 **По сбору (0 материалов — до даты не доходит):**
 - **Минфин (`minfin_site`)** — discovery не находит статей на `minfin.gov.ru` (0 материалов).

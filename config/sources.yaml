@@ -187,7 +187,10 @@ sources:
   - id: moex_site
     name: "Московская биржа"
     method: site
+    # Лента JS-рендерная: статьи /n<id> появляются только после рендера браузером.
+    # Паттерн задан из структуры URL → discovery без LLM (раньше LLM хватал CSS-ассеты).
     listing_url: "https://www.moex.com/ru/news/"
+    article_pattern: '/n\d+(?:[?#]|$)'
     reliability_tier: high
     source_type: official
     primary_status: official
