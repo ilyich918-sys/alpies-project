@@ -16,7 +16,10 @@ from pydantic import BaseModel
 
 from src.domain.pipeline.models import SourceItem
 from src.infrastructure.fetch.rss import fetch_source
-from src.infrastructure.fetch.sources import enabled_sources, site_sources
+from src.infrastructure.fetch.sources import Source, enabled_sources, site_sources
+from src.shared.log_config import get_logger
+
+logger = get_logger(__name__)
 
 SITE_PER_SOURCE = 15   # сколько статей тянуть с каждого site-источника
 
@@ -27,7 +30,9 @@ class SourceStat(BaseModel):
     id: str
     name: str
     rss_url: str | None = None
-    count: int = 0
+    count: int = 0          # прошло фильтр даты (сегодня)
+    dropped_old: int = 0    # отсеяно как не сегодняшнее
+    no_date: int = 0        # дата не определена (в конвейер не идёт — ресурс дорабатывать)
     error: str | None = None
 
 
@@ -53,26 +58,53 @@ async def _fetch_live(limit_per_source: int) -> tuple[list[SourceItem], list[Sou
     all_items: list[SourceItem] = []
     stats: list[SourceStat] = []
     for source, (items, error) in zip(sources, results):
+        kept, old, nodate = _split_by_date(items, source)
         stats.append(SourceStat(id=source.id, name=source.name, rss_url=source.rss_url,
-                                count=len(items), error=error))
-        all_items.extend(items)
+                                count=len(kept), dropped_old=old, no_date=nodate, error=error))
+        all_items.extend(kept)  # старьё/без-даты не дочитываем (в конвейер не идут)
     return all_items, stats
+
+
+def _split_by_date(items: list[SourceItem], source: Source) -> tuple[list[SourceItem], int, int]:
+    """Разложить материалы по дате: (сегодня, кол-во старых, кол-во без даты)."""
+    from src.app.pipeline.date_filter import classify
+
+    kept: list[SourceItem] = []
+    old = nodate = 0
+    for it in items:
+        c = classify(it, source)
+        if c == "keep":
+            kept.append(it)
+        elif c == "old":
+            old += 1
+        else:
+            nodate += 1
+    if nodate:
+        logger.warning(f"{source.id}: {nodate} материалов без даты — источник нужно дорабатывать")
+    return kept, old, nodate
 
 
 def _build_report(items: list[SourceItem], rss_stats: list[SourceStat]) -> IngestReport:
     """Отчёт по ВСЕМ источникам: RSS (со своими счётчиками) + site (счёт из items)."""
     from src.app.pipeline.article_text import enrich_status
+    from src.app.pipeline.site_ingest import site_date_stats
 
+    site_dates = site_date_stats()
     sources = list(rss_stats)
     for s in site_sources():
         cnt = sum(1 for it in items if it.source_id == s.id)
-        sources.append(SourceStat(id=s.id, name=s.name, rss_url=s.listing_url, count=cnt))
+        old, nodate = site_dates.get(s.id, (0, 0))
+        sources.append(SourceStat(id=s.id, name=s.name, rss_url=s.listing_url,
+                                  count=cnt, dropped_old=old, no_date=nodate))
 
     ok = sum(1 for s in rss_stats if not s.error)
     with_body = sum(1 for it in items if it.text)
+    dropped_old = sum(s.dropped_old for s in sources)
+    no_date = sum(s.no_date for s in sources)
     st = enrich_status()
     notes = [f"источников: {len(sources)} (RSS {ok}/{len(rss_stats)} + site {len(site_sources())}); "
-             f"материалов: {len(items)}, с телом: {with_body}"]
+             f"материалов сегодня: {len(items)}, с телом: {with_body}; "
+             f"отсеяно не по дате: {dropped_old}, без даты: {no_date}"]
     if st["active"]:
         notes.append(f"⏳ фон: {st.get('phase', '')} — {st['done']}/{st['total']} (см. прогресс-бар)")
     return IngestReport(notes=notes, sources=sources)

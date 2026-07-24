@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 
 from src.domain.pipeline.models import SourceItem
 from src.infrastructure.fetch.sources import Source
+from src.shared.dates import published_date
 from src.shared.log_config import get_logger
 
 logger = get_logger(__name__)
@@ -75,6 +76,8 @@ def parse_feed(xml_bytes: bytes, source: Source, limit: int = 15) -> list[Source
         if not title:
             continue
         guid = _child_text(elem, {"guid", "id"}) or str(len(items))
+        # Дата публикации: RSS <pubDate>, Atom <published>/<updated>, Dublin Core <dc:date>.
+        raw_date = _child_text(elem, {"pubdate", "published", "updated", "date"})
         items.append(
             SourceItem(
                 id=f"{source.id}:{guid}",
@@ -83,6 +86,7 @@ def parse_feed(xml_bytes: bytes, source: Source, limit: int = 15) -> list[Source
                 title=title,
                 url=_child_link(elem) or None,
                 lang=source.language,
+                published=published_date(raw_date),
                 content_type="event",
                 source_type=source.source_type,
                 primary_status=source.primary_status,

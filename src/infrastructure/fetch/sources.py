@@ -30,6 +30,9 @@ class Source(BaseModel):
     body_from_pdf: bool = False
     reliability_tier: str = "medium"  # high | medium | low
     language: str = "ru"              # ru | en (проставляется в SourceItem.lang)
+    # Часовой пояс источника для определения «сегодня» (IANA, напр. Europe/Moscow).
+    # None → дефолт по языку (ru→Europe/Moscow, en→UTC). См. shared/dates.py.
+    timezone: str | None = None
     # Метаданные для сигнального движка (типизация), как в alpies.
     source_type: str = "media"        # official | media | rating_agency | ...
     primary_status: str = "media"     # official | media | newswire | aggregator | ...

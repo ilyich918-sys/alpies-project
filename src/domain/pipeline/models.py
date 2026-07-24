@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+from datetime import date
 from typing import Generic, TypeVar
 
 from pydantic import BaseModel, Field
@@ -22,6 +23,9 @@ class SourceItem(BaseModel):
     title: str
     url: str | None = None
     lang: str = "ru"
+    # Дата публикации (локальная календарная дата источника). None — не определена:
+    # такой материал в конвейер не идёт, показывается отдельно («дата не определена»).
+    published: date | None = None
     # event | weak_event | non_event — грубый тип материала.
     content_type: str = "event"
     # Полный текст статьи (заполняется дочитыванием через content_extractor).

@@ -68,32 +68,61 @@ async def _discover_urls(ext, source: Source, per_source: int, *, new_only: bool
     return await ext.discover(source.listing_url, limit=per_source)
 
 
+# Счётчики отсева по дате для site-источников (source_id → (old, nodate)) — для отчёта.
+_SITE_DATE_STATS: dict[str, tuple[int, int]] = {}
+
+
+def site_date_stats() -> dict[str, tuple[int, int]]:
+    """Копия счётчиков отсева по дате (old, nodate) по site-источникам."""
+    return dict(_SITE_DATE_STATS)
+
+
+async def _extract_filtered(ext, source: Source, urls: list[str]) -> list[SourceItem]:
+    """Дочитать URL с фильтром по дате (только сегодня). Пред-фильтр по дате в URL — до дочитки."""
+    from src.app.pipeline.date_filter import article_published, classify, date_from_url
+    from src.shared.dates import source_timezone, today_in
+
+    target = today_in(source_timezone(timezone=source.timezone, language=source.language))
+    kept: list[SourceItem] = []
+    old = nodate = 0
+    for url in urls:
+        du = date_from_url(url)
+        if du is not None and du != target:  # дата в URL и не сегодня → не дочитываем
+            old += 1
+            continue
+        try:
+            art = await ext.extract_article(url)
+        except Exception:  # noqa: BLE001
+            continue
+        if not art.ok or not art.text:
+            continue
+        item = SourceItem(
+            id=_item_id(source.id, url), source_id=source.id, source_name=source.name,
+            title=art.title or url, url=url, lang=source.language,
+            published=article_published(url, art.date),
+            content_type="event", source_type=source.source_type,
+            primary_status=source.primary_status, text=art.text,
+        )
+        c = classify(item, source, on=target)
+        if c == "keep":
+            kept.append(item)
+        elif c == "old":
+            old += 1
+        else:
+            nodate += 1
+    _SITE_DATE_STATS[source.id] = (old, nodate)
+    if nodate:
+        logger.warning(f"{source.id}: {nodate} site-материалов без даты — источник дорабатывать")
+    return kept
+
+
 async def _collect_one(source: Source, per_source: int) -> tuple[list[SourceItem], str]:
     ext = get_extractor()
     try:
         urls = await _discover_urls(ext, source, per_source, new_only=True)
     except Exception as exc:  # noqa: BLE001
         return [], f"⚠ {source.name}: discover {exc}"
-    items: list[SourceItem] = []
-    for url in urls:
-        try:
-            art = await ext.extract_article(url)
-        except Exception:  # noqa: BLE001
-            continue
-        if not art.ok:
-            continue
-        items.append(SourceItem(
-            id=_item_id(source.id, url),
-            source_id=source.id,
-            source_name=source.name,
-            title=art.title or url,
-            url=url,
-            lang=source.language,
-            content_type="event",
-            source_type=source.source_type,
-            primary_status=source.primary_status,
-            text=art.text,
-        ))
+    items = await _extract_filtered(ext, source, urls)
     return items, f"{source.name}: {len(items)} новых"
 
 
@@ -114,21 +143,7 @@ async def collect_one_source(source: Source, per_source: int) -> list[SourceItem
     except Exception as exc:  # noqa: BLE001
         logger.warning(f"site discover {source.name}: {exc}")
         return []
-    items: list[SourceItem] = []
-    for url in urls:
-        try:
-            art = await ext.extract_article(url)
-        except Exception:  # noqa: BLE001
-            continue
-        if not art.ok or not art.text:
-            continue
-        items.append(SourceItem(
-            id=_item_id(source.id, url), source_id=source.id, source_name=source.name,
-            title=art.title or url, url=url, lang=source.language, content_type="event",
-            source_type=source.source_type, primary_status=source.primary_status,
-            text=art.text,
-        ))
-    return items
+    return await _extract_filtered(ext, source, urls)
 
 
 async def collect_site_items(*, per_source: int = 3) -> tuple[list[SourceItem], list[str]]:
