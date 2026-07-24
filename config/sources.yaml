@@ -214,7 +214,10 @@ sources:
   - id: world_bank_site
     name: "World Bank"
     method: site
-    listing_url: "https://www.worldbank.org"
+    # Двухуровневый обход блогов: хаб-каталог → разделы → статьи.
+    listing_url: "https://blogs.worldbank.org/en/blogs"
+    section_pattern: 'blogs\.worldbank\.org/en/(?!blogs|home|topics|search|about|team)[^/#?]+/?$'
+    article_pattern: 'blogs\.worldbank\.org/en/[^/#?]+/[^/#?]+/?$'
     reliability_tier: high
     language: en
     source_type: official

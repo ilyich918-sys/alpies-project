@@ -31,6 +31,8 @@ def _seed_recipes(sources: list[Source]) -> None:
     if not ext.store:
         return
     for s in sources:
+        if s.section_pattern:
+            continue  # двухуровневый хаб — паттерны идут в discover_hub напрямую, рецепт не нужен
         if not (s.article_pattern or s.body_from_pdf):
             continue
         domain = urlparse(s.listing_url).netloc.lower()
@@ -46,10 +48,26 @@ def _seed_recipes(sources: list[Source]) -> None:
         ))
 
 
+async def _discover_urls(ext, source: Source, per_source: int, *, new_only: bool) -> list[str]:
+    """Найти URL статей источника: двухуровневый хаб (section_pattern) или обычный listing."""
+    if source.section_pattern:
+        urls = await ext.discover_hub(
+            source.listing_url, section_pattern=source.section_pattern,
+            article_pattern=source.article_pattern or "", limit=per_source,
+        )
+        if new_only and ext.seen_store:
+            urls = [u for u in urls if ext.seen_store.is_new(u)]
+            ext.seen_store.add_many(urls)
+        return urls
+    if new_only:
+        return await ext.discover_new(source.listing_url, limit=per_source)
+    return await ext.discover(source.listing_url, limit=per_source)
+
+
 async def _collect_one(source: Source, per_source: int) -> tuple[list[SourceItem], str]:
     ext = get_extractor()
     try:
-        urls = await ext.discover_new(source.listing_url, limit=per_source)
+        urls = await _discover_urls(ext, source, per_source, new_only=True)
     except Exception as exc:  # noqa: BLE001
         return [], f"⚠ {source.name}: discover {exc}"
     items: list[SourceItem] = []
@@ -88,7 +106,7 @@ async def collect_one_source(source: Source, per_source: int) -> list[SourceItem
     """
     ext = get_extractor()
     try:
-        urls = await ext.discover(source.listing_url, limit=per_source)
+        urls = await _discover_urls(ext, source, per_source, new_only=False)
     except Exception as exc:  # noqa: BLE001
         logger.warning(f"site discover {source.name}: {exc}")
         return []

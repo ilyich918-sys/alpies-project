@@ -390,6 +390,52 @@ class ContentExtractor:
         self.seen_store.add_many(new)
         return new
 
+    async def discover_hub(
+        self, hub_url: str, *, section_pattern: str, article_pattern: str,
+        limit: int = 30, section_limit: int = 12,
+    ) -> list[str]:
+        """Двухуровневый обход: хаб → разделы (section_pattern) → статьи (article_pattern).
+
+        Для сайтов-каталогов (напр. `blogs.worldbank.org/en/blogs`), где на хабе нет
+        прямых ссылок на статьи — только на разделы, а статьи уже внутри разделов.
+        Разделы читаются на их min_tier (без пер-раздельной эскалации — иначе долго);
+        раздел, где статик ничего не дал, просто пропускается.
+        """
+        sec_rx = re.compile(section_pattern)
+        art_rx = re.compile(article_pattern)
+
+        # 1) хаб → разделы (с небольшой эскалацией — хаб критичен)
+        hub_html = ""
+        for tier in range(self._min_tier(_domain(hub_url)), self.max_tier + 1):
+            try:
+                hub_html = await self._fetch_tier(tier, hub_url)
+            except Exception:  # noqa: BLE001
+                continue
+            if hub_html and not looks_blocked(hub_html):
+                break
+        hub_norm = hub_url.rstrip("/")
+        sections = [h for h in self._hrefs(hub_url, hub_html)
+                    if sec_rx.search(h) and h.rstrip("/") != hub_norm]
+        sections = list(dict.fromkeys(sections))[:section_limit]
+
+        # 2) разделы → статьи (один фетч на раздел, на его min_tier)
+        articles: list[str] = []
+        seen: set[str] = set()
+        for sec in sections:
+            if len(articles) >= limit:
+                break
+            try:
+                sec_html = await self._fetch_tier(self._min_tier(_domain(sec)), sec)
+            except Exception:  # noqa: BLE001
+                continue
+            for a in self._hrefs(sec, sec_html):
+                if art_rx.search(a) and a not in seen:
+                    seen.add(a)
+                    articles.append(a)
+                    if len(articles) >= limit:
+                        break
+        return articles
+
     async def crawl(self, site_url: str, *, links_limit: int = 10) -> list[ExtractedArticle]:
         urls = await self.discover(site_url, limit=links_limit)
         return [await self.extract_article(u) for u in urls]
