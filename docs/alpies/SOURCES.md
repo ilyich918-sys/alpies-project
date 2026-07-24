@@ -88,13 +88,13 @@
 | `world_bank_site` | World Bank | https://blogs.worldbank.org/en/blogs | 2-уровневый (см. ниже) | ✅ 2 статьи, 6–7к симв |
 | `minec_site` | Минэкономразвития | https://economy.gov.ru | LLM + **PDF-дочитка** | ✅ 2 статьи, тело из PDF |
 | `wgc_site` | World Gold Council | https://www.gold.org/goldhub/research | паттерн `/goldhub/research/[^/]+/[^/]+/?$` | ✅ 2 статьи, 4594 симв |
-| `minfin_site` | Минфин России | https://minfin.gov.ru | LLM | 🟢 включён |
+| `minfin_site` | Минфин России | https://minfin.gov.ru | LLM | ❌ блок (HTTP 503 антибот) |
 | `vedomosti_site` | Ведомости | https://www.vedomosti.ru | LLM | 🟢 включён |
 | `moex_site` | Московская биржа | https://www.moex.com/ru/news/ | паттерн `/n\d+` (браузер) | ✅ 4 статьи, с датой |
 | `frank_media_site` | Frank Media | https://frankmedia.ru/news | LLM | 🟢 включён |
 | `bcs_express_site` | БКС Экспресс | https://bcs-express.ru/category | LLM | 🟢 включён |
-| `bis_site` | Bank for International Settlements | https://www.bis.org/press/index.htm | LLM | 🟢 включён |
-| `reuters_site` | Reuters | https://www.reuters.com/markets/ | паттерн `-\d{4}-\d{2}-\d{2}/?$` | 🟢 включён |
+| `bis_site` | Bank for International Settlements | https://www.bis.org/press/pressrels.htm | паттерн `/press/p<date>.htm` (браузер) | ✅ discover+дата ок (сегодня пусто) |
+| `reuters_site` | Reuters | https://www.reuters.com/markets/ | паттерн `-\d{4}-\d{2}-\d{2}/?$` | ❌ блок (HTTP 401) |
 | `raexpert_site` | Эксперт РА | https://raexpert.ru/researches/ | паттерн `/researches/[^/]+/[^/]+/?$` | 🟢 включён |
 | `nra_site` | НРА | https://www.ra-national.ru/novosti-nra | паттерн `/novosti-nra/[^/]+/?$` | 🟢 включён |
 | `acra_site` | АКРА | https://www.acra-ratings.ru/press-releases/ | паттерн `/press-releases/\d+/?$` | 🟢 включён |
@@ -186,13 +186,18 @@ government.ru (TLS/гео), ЕМИСС (хаб), e-disclosure (ServicePipe), Blo
   `article_pattern: '/n\d+(?:[?#]|$)'` + браузерный тир: теперь тянет реальные статьи `/n<id>`,
   дата берётся trafilatura (проверено: 4 статьи сегодня, 0 без даты).
 
-**По сбору (0 материалов — до даты не доходит):**
-- **Минфин (`minfin_site`)** — discovery не находит статей на `minfin.gov.ru` (0 материалов).
-  Нужен точный listing/паттерн.
-- **Reuters (`reuters_site`)** — 0 материалов (discovery/блок), хотя паттерн задан. Перепроверить.
-- **BIS (`bis_site`)** — не докрутил за таймаут прогона; перепроверить отдельно.
-- **SEC (`sec_site`)** — 0, антибот sec.gov режет фетч (см. выше).
-- **IMF (`imf_site`)** — 0, HTTP 403 (см. выше).
+**По сбору:**
+- ~~BIS (`bis_site`)~~ — **РЕШЕНО (2026-07-24).** Лента JS-рендерная, `/press/index.htm`
+  редиректит на `pressrels.htm`. Фикс — listing→`pressrels.htm` + `article_pattern:
+  '/press/p\d+\w*\.htm'` + браузер. Discover находит статьи `/press/p<YYMMDD>.htm`, дата из
+  trafilatura (проверено). Сегодняшних нет — норм (свежее от 28.06).
+- **Минфин (`minfin_site`)** — ❌ **ЗАБЛОКИРОВАН.** `minfin.gov.ru` отдаёт HTTP 503 +
+  крошечную заглушку (антибот Qrator-типа); **camoufox не пробивает** (тир 2 → те же 3КБ).
+  Нужен тир-3 unblocker или проверка с твоей стороны (у тебя IP может не блокироваться).
+- **Reuters (`reuters_site`)** — ❌ **ЗАБЛОКИРОВАН.** HTTP 401 + крошечный ответ (бот/пейволл).
+  То же: тир-3 unblocker или другой доступ.
+- **SEC (`sec_site`)** — ❌ антибот sec.gov режет фетч (см. выше).
+- **IMF (`imf_site`)** — ❌ HTTP 403 (см. выше).
 
 **Прочее:**
 - **LBMA (`lbma_site`)** — тянет HTML-статьи `/articles/`, а не PDF-отчёты (см. «частично» выше).

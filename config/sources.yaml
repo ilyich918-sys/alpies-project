@@ -272,7 +272,10 @@ sources:
   - id: bis_site
     name: "Bank for International Settlements"
     method: site
-    listing_url: "https://www.bis.org/press/index.htm"
+    # Лента JS-рендерная (bisobj_document_list); /press/index.htm редиректит на pressrels.htm.
+    # Паттерн статей /press/p<YYMMDD>.htm → discovery без LLM (нужен браузерный тир).
+    listing_url: "https://www.bis.org/press/pressrels.htm"
+    article_pattern: '/press/p\d+\w*\.htm(?:[?#]|$)'
     reliability_tier: high
     language: en
     source_type: official
