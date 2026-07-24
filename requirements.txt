@@ -5,6 +5,7 @@ loguru
 pydantic>=2
 PyYAML
 certifi                        # CA bundle for RSS fetch (infrastructure/fetch/rss.py)
+python-dotenv                  # чтение .env при старте (app.py: OPENAI_API_KEY и пр.)
 trafilatura                    # article-text extraction (shared/content_extractor)
 pypdf                          # PDF body extraction (shared/content_extractor/pdf.py)
 playwright                     # optional JS-render fetcher (needs: playwright install chromium)

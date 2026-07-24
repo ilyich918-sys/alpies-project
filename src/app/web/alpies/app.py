@@ -11,6 +11,10 @@
 """
 from __future__ import annotations
 
+from dotenv import load_dotenv
+
+load_dotenv()  # подхватить .env (OPENAI_API_KEY и пр.) до инициализации LLM-клиентов; .env в .gitignore
+
 from datetime import date
 from pathlib import Path
 
