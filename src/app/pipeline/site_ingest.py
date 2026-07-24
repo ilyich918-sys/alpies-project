@@ -36,16 +36,20 @@ def _seed_recipes(sources: list[Source]) -> None:
         if not (s.article_pattern or s.body_from_pdf):
             continue
         domain = urlparse(s.listing_url).netloc.lower()
-        rec = ext.store.get(domain)
-        if rec and (rec.url_pattern or rec.prefer_pdf):
-            continue  # уже есть — не перетираем
-        ext.store.put(SiteRecipe(
+        desired = SiteRecipe(
             domain=domain, url_pattern=s.article_pattern or "", listing_url=s.listing_url,
             source="manual", verified=True, prefer_pdf=s.body_from_pdf,
             # источники с готовым паттерном обычно «злые» → сразу camoufox;
             # PDF-источники (Минэк) берутся статикой → тир 0.
             min_tier=2 if s.article_pattern else 0,
-        ))
+        )
+        rec = ext.store.get(domain)
+        # Конфиг — источник правды: обновляем рецепт, если его нет или он расходится
+        # (старый LLM-выученный или другой listing/паттерн/флаг). Идемпотентно.
+        if rec and rec.source == "manual" and rec.url_pattern == desired.url_pattern \
+                and rec.listing_url == desired.listing_url and rec.prefer_pdf == desired.prefer_pdf:
+            continue
+        ext.store.put(desired)
 
 
 async def _discover_urls(ext, source: Source, per_source: int, *, new_only: bool) -> list[str]:
